@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camille & Alexandre | Invitation de Mariage</title>
+  <link rel="stylesheet" href="../../assets/css/common.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg-cream: #FAF6F0;
+      --terracotta: #C86D51;
+      --terracotta-dark: #9E4D35;
+      --sage: #7D8F7B;
+      --gold: #D4AF37;
+      --gold-soft: #EADBBA;
+      --dark-slate: #2C3531;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--dark-slate);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .font-serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .font-handwriting {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-cormorant {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Container mobile optimisé */
+    .invitation-container {
+      max-width: 540px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      min-height: 100vh;
+      box-shadow: 0 0 40px rgba(0,0,0,0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* En-tête Hero */
+    .hero-header {
+      position: relative;
+      padding: 70px 24px 40px;
+      text-align: center;
+      background: linear-gradient(180deg, #F5ECE1 0%, #FAF6F0 100%);
+      border-bottom: 1px solid rgba(200, 109, 81, 0.15);
+    }
+
+    .hero-leaf-dec {
+      position: absolute;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 140px;
+      opacity: 0.6;
+    }
+
+    .badge-sub {
+      display: inline-block;
+      padding: 6px 16px;
+      background: rgba(200, 109, 81, 0.1);
+      color: var(--terracotta-dark);
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .couple-names {
+      font-size: 44px;
+      color: var(--terracotta-dark);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .ampersand {
+      font-family: 'Great Vibes', cursive;
+      font-size: 48px;
+      color: var(--gold);
+      display: block;
+      margin: -6px 0;
+    }
+
+    .wedding-date {
+      font-size: 16px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #6B7280;
+      margin-top: 10px;
+    }
+
+    /* Section Carte & Détails */
+    .section-card {
+      padding: 40px 24px;
+      border-bottom: 1px solid #F0EAE1;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .section-title h2 {
+      font-size: 26px;
+      color: var(--terracotta-dark);
+      font-weight: 600;
+    }
+
+    .section-title p {
+      font-size: 14px;
+      color: #8C827A;
+      margin-top: 4px;
+    }
+
+    /* Moodboard Dress Code */
+    .dress-palette {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .color-swatch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      border: 2px solid #FFFFFF;
+      transition: transform 0.2s;
+      cursor: pointer;
+    }
+
+    .swatch-circle:hover {
+      transform: scale(1.12);
+    }
+
+    .swatch-label {
+      font-size: 11px;
+      color: #666;
+      font-weight: 500;
+    }
+
+    /* Formulaire RSVP */
+    .rsvp-form {
+      background: #FAF6F0;
+      padding: 24px;
+      border-radius: 20px;
+      border: 1px solid rgba(200, 109, 81, 0.2);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--dark-slate);
+      margin-bottom: 6px;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid #D8CFC4;
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 14px;
+      color: #333;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 3px rgba(200, 109, 81, 0.15);
+    }
+
+    .radio-pill-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .radio-pill-label {
+      flex: 1;
+      text-align: center;
+      padding: 12px;
+      background: #FFF;
+      border: 1px solid #D8CFC4;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    input[type="radio"]:checked + .radio-pill-label {
+      background: var(--terracotta);
+      color: #FFF;
+      border-color: var(--terracotta);
+      box-shadow: 0 4px 12px rgba(200, 109, 81, 0.25);
+    }
+
+    /* Bouton action terracotta */
+    .btn-terracotta {
+      background: linear-gradient(135deg, #C86D51 0%, #A24B31 100%);
+      color: #FFF;
+      box-shadow: 0 8px 20px rgba(200, 109, 81, 0.35);
+    }
+
+    .btn-terracotta:hover {
+      box-shadow: 0 12px 25px rgba(200, 109, 81, 0.5);
+    }
+
+    /* Histoire Photo Card */
+    .story-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #FFF;
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid #ECE4DA;
+      margin-bottom: 14px;
+    }
+
+    .story-img {
+      width: 80px;
+      height: 80px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #E8DFD8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    .story-info h4 {
+      font-size: 16px;
+      color: var(--terracotta-dark);
+      margin-bottom: 4px;
+    }
+
+    .story-info p {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Overlay Enveloppe 3D Interactive -->
+  <div class="envelope-overlay" id="envelopeOverlay">
+    <div class="envelope-wrapper" id="envelopeWrapper" onclick="openEnvelope()">
+      <div class="envelope-flap-top"></div>
+      <div class="envelope-body">
+        <div style="font-family: 'Great Vibes', cursive; font-size: 32px; color: #8A4F3D; margin-bottom: 40px;">
+          Camille & Alexandre
+        </div>
+        <div style="font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; color: #8C827A;">
+          18 Juillet 2027 • Toulouse
+        </div>
+      </div>
+      <div class="wax-seal" id="waxSeal">
+        <div class="wax-seal-inner">C&A</div>
+      </div>
+    </div>
+    <div class="envelope-hint">Appuyez sur le sceau pour décacheter l'invitation</div>
+  </div>
+
+  <!-- Bouton Musique d'ambiance flottant -->
+  <button class="floating-audio-btn" id="audioBtn" title="Ambiance sonore" onclick="toggleAudio()">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+    </svg>
+  </button>
+
+  <!-- Conteneur principal de l'invitation -->
+  <main class="invitation-container">
+    
+    <!-- Hero Header -->
+    <header class="hero-header">
+      <span class="badge-sub">Invitation de Mariage</span>
+      <h1 class="couple-names font-serif">
+        Camille <span class="ampersand">&</span> Alexandre
+      </h1>
+      <p class="font-cormorant" style="font-size: 20px; font-style: italic; color: #6D6863; max-width: 380px; margin: 0 auto;">
+        « Deux âmes, un chemin, et un amour infini à célébrer entourés de nos proches. »
+      </p>
+      <div class="wedding-date">Samedi 18 Juillet 2027</div>
+    </header>
+
+    <!-- Compte à rebours -->
+    <section class="section-card" style="background: #FDFBF8; text-align: center;">
+      <div class="section-title">
+        <h2>Le Grand Jour approche</h2>
+        <p>Nous avons hâte de vivre ce moment à vos côtés</p>
+      </div>
+
+      <div class="countdown-box">
+        <div class="countdown-item">
+          <span class="countdown-number" id="cd-days">00</span>
+          <span class="countdown-label">Jours</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="cd-hours">00</span>
+          <span class="countdown-label">Heures</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="cd-mins">00</span>
+          <span class="countdown-label">Min</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="cd-secs">00</span>
+          <span class="countdown-label">Sec</span>
+        </div>
+      </div>
+
+      <div style="margin-top: 24px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+        <button class="btn-secondary" onclick="addToGoogleCal()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          Google Agenda
+        </button>
+        <button class="btn-secondary" onclick="downloadICS()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          iCal / Apple
+        </button>
+      </div>
+    </section>
+
+    <!-- Notre Histoire -->
+    <section class="section-card">
+      <div class="section-title">
+        <h2 class="font-serif">Notre Histoire</h2>
+        <p>Les jalons de notre belle aventure</p>
+      </div>
+
+      <div class="story-card">
+        <div class="story-img">🇮🇹</div>
+        <div class="story-info">
+          <h4 class="font-serif">Le Premier Regard (2020)</h4>
+          <p>Un café partagé sous le soleil de Florence, quelques éclats de rire et l'évidence d'une complicité immédiate.</p>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-img">💍</div>
+        <div class="story-info">
+          <h4 class="font-serif">Le Grand "Oui" (2025)</h4>
+          <p>Au crépuscule des falaises de Santorin, une bague, des larmes de bonheur et la promesse d'une vie entière ensemble.</p>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-img">🕊️</div>
+        <div class="story-info">
+          <h4 class="font-serif">Le Mariage (2027)</h4>
+          <p>Le chapitre officiel où nous scellons nos vœux entourés des personnes qui comptent le plus pour nous.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programme du Jour J -->
+    <section class="section-card" style="background: #FAF6F0;">
+      <div class="section-title">
+        <h2 class="font-serif">Déroulé de la Journée</h2>
+        <p>Le programme festif du samedi 18 juillet</p>
+      </div>
+
+      <div class="timeline-wrapper">
+        <div class="timeline-item">
+          <div class="timeline-badge">🏛️</div>
+          <div class="timeline-content">
+            <span style="font-size: 12px; font-weight: 700; color: var(--terracotta);">14H30</span>
+            <h4 class="font-serif" style="font-size: 16px; margin: 2px 0;">Cérémonie Civile</h4>
+            <p style="font-size: 13px; color: #666;">Hôtel de Ville de Toulouse</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-badge">🌿</div>
+          <div class="timeline-content">
+            <span style="font-size: 12px; font-weight: 700; color: var(--terracotta);">16H30</span>
+            <h4 class="font-serif" style="font-size: 16px; margin: 2px 0;">Cérémonie Laïque</h4>
+            <p style="font-size: 13px; color: #666;">Dans les jardins du Domaine de la Garrigue</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-badge">🥂</div>
+          <div class="timeline-content">
+            <span style="font-size: 12px; font-weight: 700; color: var(--terracotta);">18H00</span>
+            <h4 class="font-serif" style="font-size: 16px; margin: 2px 0;">Cocktail & Photos</h4>
+            <p style="font-size: 13px; color: #666;">Champagne, ateliers gourmands et jazz live</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-badge">🍽️</div>
+          <div class="timeline-content">
+            <span style="font-size: 12px; font-weight: 700; color: var(--terracotta);">20H30</span>
+            <h4 class="font-serif" style="font-size: 16px; margin: 2px 0;">Dîner & Vins Fins</h4>
+            <p style="font-size: 13px; color: #666;">Repas gastronomique sous la verrière</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-badge">✨</div>
+          <div class="timeline-content">
+            <span style="font-size: 12px; font-weight: 700; color: var(--terracotta);">23H30</span>
+            <h4 class="font-serif" style="font-size: 16px; margin: 2px 0;">Soirée Dansante</h4>
+            <p style="font-size: 13px; color: #666;">Ouverture de bal et fête jusqu'au bout de la nuit</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lieu & Accès -->
+    <section class="section-card">
+      <div class="section-title">
+        <h2 class="font-serif">Le Domaine</h2>
+        <p>Domaine de la Garrigue • Villemur-sur-Tarn</p>
+      </div>
+
+      <div style="background: #FDFBF8; border: 1px solid #EBE4DA; border-radius: 16px; padding: 20px; text-align: center;">
+        <div style="font-size: 32px; margin-bottom: 8px;">🏰</div>
+        <h3 class="font-serif" style="font-size: 18px; color: var(--dark-slate);">Château & Domaine de la Garrigue</h3>
+        <p style="font-size: 13px; color: #666; margin-top: 4px;">
+          980 Chemin de Poutac, 31340 Villemur-sur-Tarn
+        </p>
+        <div style="margin-top: 16px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+          <a href="https://maps.google.com/?q=Chateau+de+la+Garrigue+Villemur" target="_blank" class="btn-secondary" style="font-size: 13px; padding: 10px 18px;">
+            📍 Google Maps
+          </a>
+          <a href="https://waze.com/ul?q=Chateau+de+la+Garrigue" target="_blank" class="btn-secondary" style="font-size: 13px; padding: 10px 18px;">
+            🚗 Itinéraire Waze
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dress Code Moodboard -->
+    <section class="section-card" style="background: #FAF6F0; text-align: center;">
+      <div class="section-title">
+        <h2 class="font-serif">Dress Code</h2>
+        <p>Bohème Chic & Éclat Champêtre</p>
+      </div>
+
+      <p style="font-size: 13px; color: #6B7280; max-width: 400px; margin: 0 auto;">
+        Privilégiez les matières fluides, lin, soies légères et nos teintes coup de cœur :
+      </p>
+
+      <div class="dress-palette">
+        <div class="color-swatch">
+          <div class="swatch-circle" style="background: #C86D51;" onclick="InvitationUtils.showToast('Teinte Terracotta : Chaleur & passion')"></div>
+          <span class="swatch-label">Terracotta</span>
+        </div>
+        <div class="color-swatch">
+          <div class="swatch-circle" style="background: #8A9A86;" onclick="InvitationUtils.showToast('Teinte Sauge : Douceur végétale')"></div>
+          <span class="swatch-label">Sauge</span>
+        </div>
+        <div class="color-swatch">
+          <div class="swatch-circle" style="background: #E8D8B8;" onclick="InvitationUtils.showToast('Teinte Sable doré : Élégance naturelle')"></div>
+          <span class="swatch-label">Sable</span>
+        </div>
+        <div class="color-swatch">
+          <div class="swatch-circle" style="background: #FDF9F3;" onclick="InvitationUtils.showToast('Teinte Crème lin : Lumière et douceur')"></div>
+          <span class="swatch-label">Lin</span>
+        </div>
+      </div>
+      <small style="color: #999; font-size: 11px;">(Le blanc immaculé reste réservé à la mariée 🤍)</small>
+    </section>
+
+    <!-- Formulaire RSVP Interactif -->
+    <section class="section-card" id="rsvp-section">
+      <div class="section-title">
+        <h2 class="font-serif">Confirmer Votre Présence</h2>
+        <p>Merci de nous répondre avant le 1er Mai 2027</p>
+      </div>
+
+      <form class="rsvp-form" id="weddingRsvpForm" onsubmit="handleWeddingRSVP(event)">
+        <div class="form-group">
+          <label class="form-label" for="guestName">Nom & Prénom *</label>
+          <input type="text" id="guestName" class="form-input" placeholder="ex: Sophie & Marc Dupont" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Serez-vous parmi nous ? *</label>
+          <div class="radio-pill-group">
+            <label style="flex:1;">
+              <input type="radio" name="attending" value="yes" checked style="display:none;" onchange="toggleGuestFields(true)">
+              <div class="radio-pill-label">✨ Oui, avec joie !</div>
+            </label>
+            <label style="flex:1;">
+              <input type="radio" name="attending" value="no" style="display:none;" onchange="toggleGuestFields(false)">
+              <div class="radio-pill-label">🤍 Avec regret</div>
+            </label>
+          </div>
+        </div>
+
+        <div id="additionalFields">
+          <div style="display: flex; gap: 12px; margin-bottom: 18px;">
+            <div style="flex: 1;">
+              <label class="form-label" for="adultCount">Adultes</label>
+              <select id="adultCount" class="form-select">
+                <option value="1">1 personne</option>
+                <option value="2" selected>2 personnes</option>
+                <option value="3">3 personnes</option>
+                <option value="4">4 personnes</option>
+              </select>
+            </div>
+            <div style="flex: 1;">
+              <label class="form-label" for="childCount">Enfants</label>
+              <select id="childCount" class="form-select">
+                <option value="0" selected>0 enfant</option>
+                <option value="1">1 enfant</option>
+                <option value="2">2 enfants</option>
+                <option value="3">3 enfants</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="dietary">Régime spécifique / Allergies</label>
+            <input type="text" id="dietary" class="form-input" placeholder="Végétarien, sans gluten, sans lactose...">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="guestMessage">Un petit mot pour les mariés</label>
+          <textarea id="guestMessage" class="form-textarea" rows="3" placeholder="Partagez un souvenir, vos vœux ou une chanson à danser..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary btn-terracotta" style="width: 100%; padding: 16px;">
+          Valider ma réponse
+        </button>
+
+        <button type="button" class="btn-primary btn-whatsapp" style="width: 100%; margin-top: 10px;" onclick="sendWhatsAppConfirmation()">
+          <span>💬</span> Confirmer directement sur WhatsApp
+        </button>
+      </form>
+    </section>
+
+    <!-- Liste de Mariage / Cagnotte Voyage -->
+    <section class="section-card" style="text-align: center;">
+      <div class="section-title">
+        <h2 class="font-serif">Cagnotte de Mariage</h2>
+        <p>Voyage de noces au Japon</p>
+      </div>
+
+      <div style="background: #FDFBF8; border: 1px dashed #D4AF37; border-radius: 16px; padding: 22px;">
+        <div style="font-size: 32px; margin-bottom: 6px;">🌸 ✈️ 🗻</div>
+        <p style="font-size: 13px; color: #555; line-height: 1.5;">
+          Votre présence est notre plus précieux cadeau. Si vous souhaitez participer à notre grand voyage de noces vers le mont Fuji et Kyoto, une boîte sera à disposition au domaine, ou par virement bancaire :
+        </p>
+        
+        <div style="margin-top: 16px; background: #FFF; padding: 12px; border-radius: 8px; border: 1px solid #EEE; display: flex; align-items: center; justify-content: space-between;">
+          <span style="font-family: monospace; font-size: 12px; color: #444;">FR76 3000 4000 8901 2345 6789 012</span>
+          <button class="btn-secondary" style="padding: 6px 12px; font-size: 12px;" onclick="InvitationUtils.copyText('FR76 3000 4000 8901 2345 6789 012', 'IBAN copié !')">
+            Copier
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="padding: 40px 24px; text-align: center; background: #F5ECE1; color: #8A7E75; font-size: 12px;">
+      <div class="font-handwriting" style="font-size: 30px; color: var(--terracotta-dark); margin-bottom: 8px;">
+        Camille & Alexandre
+      </div>
+      <p>Avec tout notre amour • 18 Juillet 2027</p>
+      <div style="margin-top: 16px; opacity: 0.7;">
+        Conçu avec délicatesse • Invitation Numérique Responsive
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="../../assets/js/audio-synth.js"></script>
+  <script src="../../assets/js/utils.js"></script>
+  <script>
+    // Initialisation Musique d'ambiance
+    const audioPlayer = new AmbientMusicPlayer('romantic');
+
+    function toggleAudio() {
+      const btn = document.getElementById('audioBtn');
+      const isPlaying = audioPlayer.toggle();
+      if (isPlaying) {
+        btn.classList.add('playing');
+        InvitationUtils.showToast('🎵 Musique d\'ambiance activée');
+      } else {
+        btn.classList.remove('playing');
+        InvitationUtils.showToast('Audio en pause');
+      }
+    }
+
+    // Décachetage de l'enveloppe
+    function openEnvelope() {
+      const wrapper = document.getElementById('envelopeWrapper');
+      const overlay = document.getElementById('envelopeOverlay');
+      
+      wrapper.classList.add('unfolding');
+      InvitationUtils.launchConfetti();
+      
+      // Démarrage doux de la musique
+      setTimeout(() => {
+        audioPlayer.start();
+        document.getElementById('audioBtn').classList.add('playing');
+      }, 600);
+
+      setTimeout(() => {
+        overlay.classList.add('opened');
+      }, 1200);
+    }
+
+    // Compte à rebours
+    InvitationUtils.initCountdown('2027-07-18T14:30:00', {
+      daysId: 'cd-days',
+      hoursId: 'cd-hours',
+      minutesId: 'cd-mins',
+      secondsId: 'cd-secs'
+    });
+
+    // Événement calendrier
+    const eventDetails = {
+      title: 'Mariage de Camille & Alexandre',
+      description: 'Célébration du mariage de Camille & Alexandre au Domaine de la Garrigue.',
+      location: 'Château et Domaine de la Garrigue, 980 Chemin de Poutac, 31340 Villemur-sur-Tarn',
+      startDate: '2027-07-18T14:30:00',
+      endDate: '2027-07-19T04:00:00'
+    };
+
+    function addToGoogleCal() {
+      const url = InvitationUtils.calendar.getGoogleCalendarUrl(eventDetails);
+      window.open(url, '_blank');
+    }
+
+    function downloadICS() {
+      InvitationUtils.calendar.downloadICS({ ...eventDetails, filename: 'Mariage_Camille_Alexandre.ics' });
+    }
+
+    // Gestion champs RSVP
+    function toggleGuestFields(isAttending) {
+      document.getElementById('additionalFields').style.display = isAttending ? 'block' : 'none';
+    }
+
+    // Soumission RSVP
+    function handleWeddingRSVP(e) {
+      e.preventDefault();
+      const guestName = document.getElementById('guestName').value;
+      const attending = document.querySelector('input[name="attending"]:checked').value;
+      const adults = document.getElementById('adultCount').value;
+      const children = document.getElementById('childCount').value;
+      const dietary = document.getElementById('dietary').value;
+      const message = document.getElementById('guestMessage').value;
+
+      const rsvpData = { guestName, attending, adults, children, dietary, message, date: new Date().toISOString() };
+      localStorage.setItem('wedding_rsvp_' + Date.now(), JSON.stringify(rsvpData));
+
+      InvitationUtils.launchConfetti();
+      InvitationUtils.showToast('✨ Merci ' + guestName + ' ! Votre réponse a été enregistrée avec succès.');
+    }
+
+    // Envoi RSVP via WhatsApp
+    function sendWhatsAppConfirmation() {
+      const guestName = document.getElementById('guestName').value || 'Invité';
+      const attending = document.querySelector('input[name="attending"]:checked').value;
+      const adults = document.getElementById('adultCount').value;
+      const children = document.getElementById('childCount').value;
+      const dietary = document.getElementById('dietary').value;
+      const message = document.getElementById('guestMessage').value;
+
+      InvitationUtils.sendRSVPViaWhatsApp({
+        phoneNumber: '+33612345678', // Numéro de démo
+        eventName: 'Mariage Camille & Alexandre',
+        guestName,
+        attending,
+        adults,
+        children,
+        diet: dietary,
+        message
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baptême de Léon | Invitation Douceur & Étoiles</title>
+  <link rel="stylesheet" href="../../assets/css/common.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Great+Vibes&display=swap');
+
+    :root {
+      --baby-blue: #E2EEF8;
+      --baby-blue-dark: #4A7A96;
+      --soft-gold: #D4AF37;
+      --cloud-white: #FFFFFF;
+      --warm-cream: #FAF7F2;
+      --text-soft: #424B54;
+    }
+
+    body {
+      background-color: #EEF4F8;
+      color: var(--text-soft);
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .container-baby {
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--cloud-white);
+      min-height: 100vh;
+      box-shadow: 0 10px 40px rgba(74, 122, 150, 0.1);
+      position: relative;
+    }
+
+    /* Hero Baby */
+    .hero-baby {
+      padding: 70px 24px 40px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 30%, #F5FAFF 0%, var(--baby-blue) 100%);
+      border-radius: 0 0 35px 35px;
+      position: relative;
+    }
+
+    .moon-star {
+      font-size: 42px;
+      margin-bottom: 12px;
+      display: inline-block;
+      animation: float-anim 3s ease-in-out infinite;
+    }
+
+    @keyframes float-anim {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .baby-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      color: var(--baby-blue-dark);
+      margin: 8px 0;
+    }
+
+    .card-soft {
+      background: var(--warm-cream);
+      border-radius: 20px;
+      padding: 24px;
+      margin: 24px 20px;
+      border: 1px solid rgba(74, 122, 150, 0.12);
+    }
+
+    .section-head-baby {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .section-head-baby h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: var(--baby-blue-dark);
+    }
+
+    .section-head-baby p {
+      font-size: 13px;
+      color: #7A8994;
+      margin-top: 4px;
+    }
+
+    .btn-baby {
+      background: linear-gradient(135deg, #6294B0 0%, #4A7A96 100%);
+      color: #FFF;
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: 9999px;
+      border: none;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(74, 122, 150, 0.25);
+      transition: all 0.3s;
+    }
+
+    .btn-baby:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(74, 122, 150, 0.35);
+    }
+
+    /* Parrain & Marraine */
+    .godparents-grid {
+      display: flex;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .godparent-card {
+      flex: 1;
+      background: #FFF;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      border: 1px solid rgba(74, 122, 150, 0.15);
+    }
+
+    .godparent-icon {
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Overlay Douceur Nuage -->
+  <div class="envelope-overlay" id="envelopeOverlay" style="background: radial-gradient(circle at center, #E6F0FA 0%, #C3DAED 100%);">
+    <div class="envelope-wrapper" id="envelopeWrapper" onclick="openEnvelope()" style="border: 1px solid #B0CEE6;">
+      <div class="envelope-flap-top" style="border-top-color: #D6E7F5;"></div>
+      <div class="envelope-body" style="background: #F8FBFE;">
+        <div style="font-size: 32px; margin-bottom: 6px;">✨ ☁️ 🕊️</div>
+        <div style="font-family: 'Great Vibes', cursive; font-size: 36px; color: #4A7A96;">
+          Baptême de Léon
+        </div>
+        <div style="font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #7B9BAE;">
+          Dimanche 13 Juin 2027
+        </div>
+      </div>
+      <div class="wax-seal" id="waxSeal" style="background: radial-gradient(circle at 35% 35%, #76A5C0 0%, #4A7A96 100%);">
+        <div class="wax-seal-inner" style="font-family: 'Great Vibes', cursive; font-size: 26px;">
+          L
+        </div>
+      </div>
+    </div>
+    <div class="envelope-hint" style="color: #4A7A96;">Touchez le sceau pour découvrir l'invitation de Léon</div>
+  </div>
+
+  <!-- Bouton Berceuse Flottant -->
+  <button class="floating-audio-btn" id="audioBtn" style="border-color: #6294B0;" onclick="toggleAudio()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#4A7A96" stroke-width="2">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+    </svg>
+  </button>
+
+  <main class="container-baby">
+
+    <header class="hero-baby">
+      <div class="moon-star">🌙 ⭐</div>
+      <div style="font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; color: #6294B0; font-weight: 700;">
+        Célébration du Saint Baptême
+      </div>
+      <h1 class="baby-title">Petit Léon</h1>
+      <p style="font-size: 14px; font-style: italic; color: #6B7C88; max-width: 360px; margin: 8px auto 0;">
+        « Comme une petite étoile tombée du ciel pour illuminer nos cœurs. »
+      </p>
+      <div style="margin-top: 14px; font-weight: 600; font-size: 13px; color: var(--baby-blue-dark);">
+        Dimanche 13 Juin 2027 • 11h00
+      </div>
+    </header>
+
+    <!-- Compte à rebours Doux -->
+    <div class="card-soft" style="text-align: center;">
+      <div class="section-head-baby">
+        <h2>Le Grand Jour de Léon</h2>
+        <p>Bientôt réunis sous le signe de l'amour</p>
+      </div>
+
+      <div class="countdown-box">
+        <div class="countdown-item" style="border-color: rgba(74, 122, 150, 0.2);">
+          <span class="countdown-number" id="cd-days" style="color: var(--baby-blue-dark);">00</span>
+          <span class="countdown-label">Jours</span>
+        </div>
+        <div class="countdown-item" style="border-color: rgba(74, 122, 150, 0.2);">
+          <span class="countdown-number" id="cd-hours" style="color: var(--baby-blue-dark);">00</span>
+          <span class="countdown-label">Heures</span>
+        </div>
+        <div class="countdown-item" style="border-color: rgba(74, 122, 150, 0.2);">
+          <span class="countdown-number" id="cd-mins" style="color: var(--baby-blue-dark);">00</span>
+          <span class="countdown-label">Min</span>
+        </div>
+        <div class="countdown-item" style="border-color: rgba(74, 122, 150, 0.2);">
+          <span class="countdown-number" id="cd-secs" style="color: var(--baby-blue-dark);">00</span>
+          <span class="countdown-label">Sec</span>
+        </div>
+      </div>
+
+      <div style="margin-top: 18px;">
+        <button class="btn-secondary" onclick="addToCal()">
+          📅 Noter dans mon agenda
+        </button>
+      </div>
+    </div>
+
+    <!-- Parrain & Marraine -->
+    <div class="card-soft">
+      <div class="section-head-baby">
+        <h2>Les Anges Gardiens</h2>
+        <p>Choisis avec le cœur pour guider ses pas</p>
+      </div>
+
+      <div class="godparents-grid">
+        <div class="godparent-card">
+          <div class="godparent-icon">🕊️</div>
+          <div style="font-weight: 700; color: var(--baby-blue-dark); font-size: 14px;">Marraine Juliette</div>
+          <div style="font-size: 12px; color: #888; margin-top: 4px;">Pour les câlins et les fous rires</div>
+        </div>
+        <div class="godparent-card">
+          <div class="godparent-icon">⚓</div>
+          <div style="font-weight: 700; color: var(--baby-blue-dark); font-size: 14px;">Parrain Antoine</div>
+          <div style="font-size: 12px; color: #888; margin-top: 4px;">Pour les aventures et les bons conseils</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Programme du Baptême -->
+    <div class="card-soft">
+      <div class="section-head-baby">
+        <h2>Déroulement du Dimanche</h2>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: flex; gap: 14px; align-items: center;">
+          <div style="font-size: 24px;">⛪</div>
+          <div>
+            <div style="font-weight: 700; font-size: 14px; color: var(--baby-blue-dark);">11h00 • Messe de Baptême</div>
+            <div style="font-size: 12px; color: #666;">Église Saint-Saturnin, Nogent-sur-Marne</div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 14px; align-items: center;">
+          <div style="font-size: 24px;">🍓</div>
+          <div>
+            <div style="font-weight: 700; font-size: 14px; color: var(--baby-blue-dark);">12h30 • Déjeuner au Jardin</div>
+            <div style="font-size: 12px; color: #666;">Buffet gourmand, candy bar & animations enfants</div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 14px; align-items: center;">
+          <div style="font-size: 24px;">🎂</div>
+          <div>
+            <div style="font-weight: 700; font-size: 14px; color: var(--baby-blue-dark);">15h30 • Gâteau & Dragées</div>
+            <div style="font-size: 12px; color: #666;">Partage de la pièce montée et vœux pour Léon</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Formulaire RSVP Baptême -->
+    <div class="card-soft" id="rsvp-section">
+      <div class="section-head-baby">
+        <h2>Confirmez votre Venue</h2>
+        <p>Réponse souhaitée avant le 15 mai 2027</p>
+      </div>
+
+      <form id="babyRsvpForm" onsubmit="handleBabyRSVP(event)">
+        <div style="margin-bottom: 14px;">
+          <label style="font-size: 12px; font-weight: 600;">Votre Famille / Prénoms *</label>
+          <input type="text" id="babyGuestName" class="form-input" placeholder="ex: Famille Valette" required>
+        </div>
+
+        <div style="margin-bottom: 14px;">
+          <label style="font-size: 12px; font-weight: 600;">Serez-vous avec nous ? *</label>
+          <select id="babyAttending" class="form-select">
+            <option value="yes">Oui, avec grand plaisir pour fêter Léon !</option>
+            <option value="no">Désolés, nous penserons fort à lui</option>
+          </select>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-bottom: 14px;">
+          <div style="flex:1;">
+            <label style="font-size: 12px; font-weight: 600;">Nombre d'adultes</label>
+            <input type="number" id="babyAdults" class="form-input" value="2" min="1" max="10">
+          </div>
+          <div style="flex:1;">
+            <label style="font-size: 12px; font-weight: 600;">Nombre d'enfants</label>
+            <input type="number" id="babyChildren" class="form-input" value="1" min="0" max="10">
+          </div>
+        </div>
+
+        <div style="margin-bottom: 18px;">
+          <label style="font-size: 12px; font-weight: 600;">Un mot doux pour le livre d'or de Léon</label>
+          <textarea id="babyMessage" class="form-textarea" rows="3" placeholder="Écrivez un souhait d'avenir pour Léon..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-baby" style="width: 100%;">
+          Envoyer notre réponse
+        </button>
+
+        <button type="button" class="btn-primary btn-whatsapp" style="width: 100%; margin-top: 10px;" onclick="sendBabyWhatsApp()">
+          Prévenir les parents sur WhatsApp
+        </button>
+      </form>
+    </div>
+
+    <!-- Liste de Naissance / Baptême -->
+    <div class="card-soft" style="text-align: center;">
+      <div style="font-size: 30px; margin-bottom: 4px;">🧸 🎁</div>
+      <h3 style="font-size: 16px; color: var(--baby-blue-dark); font-weight: 700;">Liste de Baptême</h3>
+      <p style="font-size: 12px; color: #777; margin: 6px 0 14px;">
+        Pour ceux qui souhaitent gâter Léon avec un souvenir impérissable :
+      </p>
+      <button class="btn-baby" style="font-size: 12px; padding: 10px 20px;" onclick="InvitationUtils.showToast('Lien vers la liste de cadeaux ouvert !')">
+        Consulter la liste de souhaits
+      </button>
+    </div>
+
+    <footer style="padding: 30px; text-align: center; font-size: 12px; color: #9AB2C3;">
+      Avec tout notre amour • Clémence, Julien & Léon
+    </footer>
+
+  </main>
+
+  <script src="../../assets/js/audio-synth.js"></script>
+  <script src="../../assets/js/utils.js"></script>
+  <script>
+    const audioPlayer = new AmbientMusicPlayer('lullaby');
+
+    function toggleAudio() {
+      const btn = document.getElementById('audioBtn');
+      const isPlaying = audioPlayer.toggle();
+      if (isPlaying) {
+        btn.classList.add('playing');
+        InvitationUtils.showToast('🎵 Douce berceuse activée');
+      } else {
+        btn.classList.remove('playing');
+        InvitationUtils.showToast('Audio en pause');
+      }
+    }
+
+    function openEnvelope() {
+      document.getElementById('envelopeWrapper').classList.add('unfolding');
+      InvitationUtils.launchConfetti();
+      setTimeout(() => {
+        audioPlayer.start();
+        document.getElementById('audioBtn').classList.add('playing');
+      }, 500);
+      setTimeout(() => {
+        document.getElementById('envelopeOverlay').classList.add('opened');
+      }, 1100);
+    }
+
+    InvitationUtils.initCountdown('2027-06-13T11:00:00', {
+      daysId: 'cd-days',
+      hoursId: 'cd-hours',
+      minutesId: 'cd-mins',
+      secondsId: 'cd-secs'
+    });
+
+    const babyEvent = {
+      title: 'Baptême de Léon',
+      description: 'Messe de baptême en l\'Église Saint-Saturnin suivie d\'un déjeuner champêtre.',
+      location: 'Église Saint-Saturnin, Nogent-sur-Marne',
+      startDate: '2027-06-13T11:00:00',
+      endDate: '2027-06-13T18:00:00'
+    };
+
+    function addToCal() {
+      window.open(InvitationUtils.calendar.getGoogleCalendarUrl(babyEvent), '_blank');
+    }
+
+    function handleBabyRSVP(e) {
+      e.preventDefault();
+      const guestName = document.getElementById('babyGuestName').value;
+      const attending = document.getElementById('babyAttending').value;
+      const adults = document.getElementById('babyAdults').value;
+      const children = document.getElementById('babyChildren').value;
+      const message = document.getElementById('babyMessage').value;
+
+      localStorage.setItem('baby_rsvp_' + Date.now(), JSON.stringify({ guestName, attending, adults, children, message }));
+      InvitationUtils.launchConfetti();
+      InvitationUtils.showToast('✨ Merci pour votre réponse pleine d\'amour !');
+    }
+
+    function sendBabyWhatsApp() {
+      const guestName = document.getElementById('babyGuestName').value || 'Famille';
+      const attending = document.getElementById('babyAttending').value;
+      const adults = document.getElementById('babyAdults').value;
+      const children = document.getElementById('babyChildren').value;
+      const message = document.getElementById('babyMessage').value;
+
+      InvitationUtils.sendRSVPViaWhatsApp({
+        phoneNumber: '+33655443322',
+        eventName: 'Baptême de Léon',
+        guestName,
+        attending,
+        adults,
+        children,
+        message
+      });
+    }
+  </script>
+</body>
+</html>

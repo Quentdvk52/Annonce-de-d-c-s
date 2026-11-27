@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>En Mémoire de Thierry DAVAKAN (19... - 2025) | Faire-Part & Célébration</title>
+  
+  <!-- Polices Haute Typographie -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Three.js pour Particules 3D & Pétales -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Confetti pour les fleurs d'hommage -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #080A0F;
+      --bg-card: rgba(18, 22, 33, 0.85);
+      --bg-card-border: rgba(212, 175, 55, 0.28);
+      --gold-primary: #D4AF37;
+      --gold-light: #F7E7CE;
+      --gold-dark: #8C6D23;
+      --gold-gradient: linear-gradient(135deg, #FBF2D8 0%, #D4AF37 50%, #946C18 100%);
+      --text-main: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --accent-candle: #FF9E2C;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Canvas 3D d'arrière-plan */
+    #three-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Conteneur Mobile First Principal */
+    .memorial-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 20px 16px 80px;
+      min-height: 100vh;
+    }
+
+    /* Typographies */
+    .font-cinzel { font-family: 'Cinzel', serif; }
+    .font-playfair { font-family: 'Playfair Display', serif; }
+    .font-handwriting { font-family: 'Great Vibes', cursive; }
+
+    .gold-gradient-text {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    /* Cartes Double-Bezel Haut de Gamme */
+    .double-bezel {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 28px;
+      padding: 6px;
+      margin-bottom: 32px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 175, 55, 0.08);
+      position: relative;
+    }
+
+    .bezel-core {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 28px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bezel-core::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.6), transparent);
+    }
+
+    /* Ornements Floraux */
+    .floral-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 16px auto;
+      opacity: 0.85;
+    }
+
+    .floral-divider .line {
+      height: 1px;
+      width: 50px;
+      background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+    }
+
+    .floral-divider span {
+      color: var(--gold-primary);
+      font-size: 18px;
+    }
+
+    /* Section En-Tête */
+    .top-header {
+      text-align: center;
+      padding: 30px 10px 10px;
+    }
+
+    .top-eyebrow {
+      display: inline-block;
+      padding: 6px 18px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+    }
+
+    .site-main-title {
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    /* Hero Carousel 3 Photos */
+    .hero-carousel-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      max-height: 480px;
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 16px 0 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    }
+
+    .carousel-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), transform 6s ease-out;
+      transform: scale(1.05);
+      pointer-events: none;
+    }
+
+    .carousel-slide.active {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .carousel-gradient-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 10, 15, 0.2) 0%, rgba(8, 10, 15, 0.05) 50%, rgba(8, 10, 15, 0.75) 100%);
+      pointer-events: none;
+    }
+
+    .carousel-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(18, 22, 33, 0.75);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      transition: all 0.3s;
+    }
+
+    .carousel-nav-btn:hover {
+      background: var(--gold-primary);
+      color: #000;
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .carousel-nav-btn.prev { left: 12px; }
+    .carousel-nav-btn.next { right: 12px; }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .carousel-dot {
+      width: 28px;
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: all 0.4s;
+    }
+
+    .carousel-dot.active {
+      background: var(--gold-primary);
+      width: 38px;
+      box-shadow: 0 0 10px var(--gold-primary);
+    }
+
+    /* Section Nom du Défunt & Bougie Animée */
+    .tribute-profile-box {
+      text-align: center;
+      margin: 10px 0 26px;
+    }
+
+    .deceased-name {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #FFF;
+      line-height: 1.3;
+    }
+
+    .deceased-date {
+      font-size: 14px;
+      color: var(--gold-light);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    /* Bougie 3D & Flamme Réaliste */
+    .candle-component {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 14px;
+      padding: 10px 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 158, 44, 0.3);
+      border-radius: 9999px;
+      box-shadow: 0 4px 20px rgba(255, 158, 44, 0.15);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .candle-component:hover {
+      background: rgba(255, 158, 44, 0.1);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(255, 158, 44, 0.3);
+    }
+
+    .candle-animation {
+      position: relative;
+      width: 22px;
+      height: 38px;
+      display: inline-block;
+    }
+
+    .candle-body {
+      position: absolute;
+      bottom: 0;
+      left: 5px;
+      width: 12px;
+      height: 22px;
+      background: linear-gradient(180deg, #FFF6E5 0%, #E3D1B4 100%);
+      border-radius: 3px 3px 1px 1px;
+      box-shadow: inset 1px 0 2px rgba(0,0,0,0.15);
+    }
+
+    .candle-wick {
+      position: absolute;
+      bottom: 22px;
+      left: 10px;
+      width: 2px;
+      height: 5px;
+      background: #4A3A2A;
+    }
+
+    .candle-flame {
+      position: absolute;
+      bottom: 25px;
+      left: 7px;
+      width: 8px;
+      height: 15px;
+      background: radial-gradient(circle at 50% 80%, #FFF 0%, #FFD000 40%, #FF5A00 80%, transparent 100%);
+      border-radius: 50% 50% 35% 35%;
+      box-shadow: 0 0 15px 4px rgba(255, 160, 0, 0.8), 0 0 30px 8px rgba(255, 90, 0, 0.4);
+      animation: flame-flicker 1.5s infinite alternate ease-in-out;
+      transform-origin: 50% 90%;
+    }
+
+    @keyframes flame-flicker {
+      0% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+      25% { transform: scale(1.08, 0.95) rotate(2deg); opacity: 1; }
+      50% { transform: scale(0.95, 1.05) rotate(-1deg); opacity: 0.9; }
+      75% { transform: scale(1.05, 1) rotate(1deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+    }
+
+    /* Lecteur Audio Moderne & Design Pro */
+    .audio-player-card {
+      background: linear-gradient(145deg, rgba(25, 30, 45, 0.9) 0%, rgba(14, 17, 26, 0.95) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin: 24px 0 34px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.1);
+    }
+
+    .audio-top-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .audio-cover-disc {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, #111 25%, #222 50%, #444 80%, #D4AF37 100%);
+      border: 2px solid var(--gold-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      position: relative;
+    }
+
+    .audio-cover-disc.rotating {
+      animation: spin 6s linear infinite;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    .audio-center-dot {
+      width: 14px;
+      height: 14px;
+      background: #000;
+      border-radius: 50%;
+      border: 2px solid #FFF;
+    }
+
+    .audio-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .audio-track-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #FFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .audio-track-artist {
+      font-size: 12px;
+      color: var(--gold-light);
+      margin-top: 2px;
+    }
+
+    .audio-play-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--gold-gradient);
+      border: none;
+      color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .audio-play-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+    }
+
+    /* Spectre audio animé */
+    .audio-waves {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 22px;
+      margin: 14px 0 6px;
+    }
+
+    .audio-bar {
+      flex: 1;
+      height: 4px;
+      background: rgba(212, 175, 55, 0.3);
+      border-radius: 2px;
+      transition: height 0.2s;
+    }
+
+    .audio-player-card.is-playing .audio-bar {
+      animation: equalize 1s infinite alternate ease-in-out;
+      background: var(--gold-primary);
+    }
+
+    .audio-bar:nth-child(2) { animation-delay: 0.15s !important; }
+    .audio-bar:nth-child(3) { animation-delay: 0.3s !important; }
+    .audio-bar:nth-child(4) { animation-delay: 0.45s !important; }
+    .audio-bar:nth-child(5) { animation-delay: 0.2s !important; }
+    .audio-bar:nth-child(6) { animation-delay: 0.5s !important; }
+    .audio-bar:nth-child(7) { animation-delay: 0.1s !important; }
+    .audio-bar:nth-child(8) { animation-delay: 0.35s !important; }
+    .audio-bar:nth-child(9) { animation-delay: 0.25s !important; }
+    .audio-bar:nth-child(10) { animation-delay: 0.4s !important; }
+
+    @keyframes equalize {
+      0% { height: 4px; }
+      100% { height: 20px; }
+    }
+
+    .audio-time-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Section Annonce de Décès */
+    .section-title {
+      font-size: 24px;
+      text-align: center;
+      margin-bottom: 8px;
+      color: #FFF;
+      letter-spacing: 1.5px;
+    }
+
+    .section-intro-text {
+      text-align: center;
+      font-size: 14px;
+      color: #D1D5DB;
+      line-height: 1.6;
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    .photo-portrait-frame {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid rgba(212, 175, 55, 0.4);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+      margin: 16px 0;
+    }
+
+    .photo-portrait-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .photo-portrait-frame:hover img {
+      transform: scale(1.02);
+    }
+
+    .couple-hosts-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 18px;
+      padding: 20px;
+      margin: 24px 0;
+      text-align: center;
+    }
+
+    .couple-names-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin: 12px 0 8px;
+      line-height: 1.3;
+    }
+
+    .invitation-quote-text {
+      font-size: 13.5px;
+      color: #E5E7EB;
+      line-height: 1.7;
+      margin-top: 12px;
+      font-style: italic;
+    }
+
+    /* Programme des Cérémonies */
+    .program-timeline {
+      margin: 28px 0 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .program-day-card {
+      background: rgba(14, 18, 28, 0.9);
+      border-left: 3px solid var(--gold-primary);
+      border-radius: 0 14px 14px 0;
+      padding: 16px 18px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    .program-day-header {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .program-event-line {
+      display: flex;
+      gap: 10px;
+      font-size: 13px;
+      color: #D1D5DB;
+      line-height: 1.5;
+      margin-top: 6px;
+    }
+
+    .program-hour {
+      font-weight: 700;
+      color: #FFF;
+      min-width: 72px;
+    }
+
+    /* Boutons d'Action VIP & WhatsApp */
+    .btn-action-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 22px;
+      background: var(--gold-gradient);
+      color: #0B0E14;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-radius: 9999px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.35);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-action-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.55);
+    }
+
+    .btn-whatsapp-green {
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      color: #FFF;
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.35);
+    }
+
+    .btn-whatsapp-green:hover {
+      box-shadow: 0 12px 30px rgba(37, 211, 102, 0.55);
+    }
+
+    /* Section Localisation */
+    .location-box {
+      background: rgba(14, 18, 28, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      margin: 16px 0;
+    }
+
+    .map-preview-frame {
+      width: 100%;
+      height: 180px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin: 14px 0;
+      position: relative;
+    }
+
+    .map-preview-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      filter: grayscale(30%) contrast(1.1);
+    }
+
+    /* Section Pagne de Cérémonie */
+    .pagne-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid var(--gold-primary);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .pagne-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 15px 40px rgba(212, 175, 55, 0.35);
+    }
+
+    .pagne-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .pagne-badge-floating {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      background: rgba(10, 12, 18, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pagne-price {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    /* Section Confirmer Présence (Chez la femme / Chez le mari) */
+    .rsvp-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .rsvp-contact-card {
+      background: rgba(14, 18, 28, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 16px;
+      padding: 18px 12px;
+      text-align: center;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: all 0.3s;
+    }
+
+    .rsvp-contact-card:hover {
+      border-color: var(--gold-primary);
+      background: rgba(212, 175, 55, 0.08);
+      transform: translateY(-3px);
+    }
+
+    .rsvp-avatar-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid var(--gold-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .rsvp-card-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #FFF;
+      margin-bottom: 4px;
+    }
+
+    .rsvp-card-number {
+      font-size: 11px;
+      color: var(--gold-light);
+      font-family: monospace;
+      margin-bottom: 12px;
+    }
+
+    .rsvp-btn-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: #25D366;
+      color: #FFF;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    /* Section Carousel Vidéo */
+    .video-carousel-wrapper {
+      margin: 20px 0;
+    }
+
+    .video-main-player {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      background: #000;
+    }
+
+    .video-main-player iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .video-thumbs-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .video-thumb-btn {
+      flex: 1;
+      min-width: 90px;
+      padding: 10px 8px;
+      background: rgba(14, 18, 28, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      color: #D1D5DB;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .video-thumb-btn.active {
+      border-color: var(--gold-primary);
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--gold-light);
+    }
+
+    /* Floating Autoplay Unblocker Pill */
+    .audio-notice-pill {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 999;
+      background: rgba(18, 22, 33, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--gold-primary);
+      padding: 10px 20px;
+      border-radius: 9999px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 20px rgba(212, 175, 55, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: #FFF;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .audio-notice-pill:hover {
+      transform: translateX(-50%) scale(1.04);
+      background: rgba(28, 34, 50, 0.98);
+    }
+
+    .audio-notice-pill.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(20px);
+    }
+
+    /* Footer */
+    .memorial-footer {
+      text-align: center;
+      padding: 40px 10px 20px;
+      color: #6B7280;
+      font-size: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Arrière-plan 3D Particules & Pétales Three.js -->
+  <canvas id="three-bg"></canvas>
+
+  <!-- Player Audio Invisible YouTube API pour la chanson "Adieu de Meiitod" -->
+  <div id="yt-audio-player" style="position: absolute; top: -9999px; left: -9999px; width: 1px; height: 1px; pointer-events: none;"></div>
+
+  <!-- Audio HTML5 Fallback pour compatibilité absolue -->
+  <audio id="audioElement" preload="auto" loop></audio>
+
+  <!-- Pilule d'activation musicale en bas -->
+  <div class="audio-notice-pill" id="audioNoticePill" onclick="playMusic()">
+    <span style="font-size: 18px;">🎵</span>
+    <span>Lancer l'hommage musical : <strong>Meiitod - Adieu</strong></span>
+  </div>
+
+  <div class="memorial-wrapper">
+
+    <!-- En-tête : « En Mémoire de » -->
+    <header class="top-header">
+      <div class="top-eyebrow font-cinzel">Faire-Part & Hommage</div>
+      <h1 class="site-main-title font-cinzel">
+        <span class="gold-gradient-text">En Mémoire de</span>
+      </h1>
+      <div class="floral-divider">
+        <div class="line"></div>
+        <span>⚜️</span>
+        <div class="line"></div>
+      </div>
+    </header>
+
+    <!-- Hero Carousel 3 Photos -->
+    <div class="double-bezel">
+      <div class="bezel-core" style="padding: 12px;">
+        <div class="hero-carousel-container" id="heroCarousel">
+          <!-- Slide 1 -->
+          <div class="carousel-slide active">
+            <img src="Annoces de déces thierry/Photos hero/photo 1.jpeg" alt="Thierry DAVAKAN - Photo 1">
+            <div class="carousel-gradient-overlay"></div>
+          </div>
+          <!-- Slide 2 -->
+          <div class="carousel-slide">
+            <img src="Annoces de déces thierry/Photos hero/photo 2.jpeg" alt="Thierry DAVAKAN - Photo 2">
+            <div class="carousel-gradient-overlay"></div>
+          </div>
+          <!-- Slide 3 -->
+          <div class="carousel-slide">
+            <img src="Annoces de déces thierry/Photos hero/photo 3.jpeg" alt="Thierry DAVAKAN - Photo 3">
+            <div class="carousel-gradient-overlay"></div>
+          </div>
+
+          <!-- Boutons Précédent / Suivant -->
+          <button class="carousel-nav-btn prev" onclick="prevSlide()" aria-label="Photo précédente">❮</button>
+          <button class="carousel-nav-btn next" onclick="nextSlide()" aria-label="Photo suivante">❯</button>
+
+          <!-- Indicateurs Barres -->
+          <div class="carousel-dots">
+            <div class="carousel-dot active" onclick="goToSlide(0)"></div>
+            <div class="carousel-dot" onclick="goToSlide(1)"></div>
+            <div class="carousel-dot" onclick="goToSlide(2)"></div>
+          </div>
+        </div>
+
+        <!-- Nom de la personne & Bougie Animée -->
+        <div class="tribute-profile-box">
+          <h2 class="deceased-name font-cinzel">Thierry DAVAKAN</h2>
+          <div class="deceased-date">Décédé le 27 juillet 2025</div>
+
+          <!-- Bougie de prière animée -->
+          <div class="candle-component" onclick="lightPrayerCandle()" title="Cliquez pour allumer une bougie en son honneur">
+            <div class="candle-animation">
+              <div class="candle-flame"></div>
+              <div class="candle-wick"></div>
+              <div class="candle-body"></div>
+            </div>
+            <div style="text-align: left;">
+              <div style="font-size: 12px; font-weight: 700; color: #FFF;">Bougie de Prière</div>
+              <div style="font-size: 11px; color: var(--gold-light);" id="candleCountText">1 428 bougies allumées • Toucher</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lecteur Audio Moderne & Design Pro -->
+        <div class="audio-player-card" id="audioPlayerCard">
+          <div class="audio-top-row">
+            <div class="audio-cover-disc" id="audioDisc">
+              <div class="audio-center-dot"></div>
+            </div>
+            <div class="audio-meta">
+              <div class="audio-track-title">Adieu</div>
+              <div class="audio-track-artist">Meiitod • Album Naufrage</div>
+            </div>
+            <button class="audio-play-btn" id="audioPlayToggleBtn" onclick="togglePlayMusic()" aria-label="Lecture / Pause">
+              <svg id="playIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              <svg id="pauseIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+            </button>
+          </div>
+
+          <!-- Barres d'ondes audio animées -->
+          <div class="audio-waves">
+            <div class="audio-bar"></div><div class="audio-bar"></div><div class="audio-bar"></div>
+            <div class="audio-bar"></div><div class="audio-bar"></div><div class="audio-bar"></div>
+            <div class="audio-bar"></div><div class="audio-bar"></div><div class="audio-bar"></div>
+            <div class="audio-bar"></div>
+          </div>
+
+          <div class="audio-time-row">
+            <span id="audioCurrentTime">0:00</span>
+            <span style="letter-spacing: 1px; color: var(--gold-primary);">L'HOMMAGE EN MUSIQUE</span>
+            <span id="audioDuration">3:18</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Section Annonce de Décès & Programme -->
+    <div class="double-bezel">
+      <div class="bezel-core">
+        <h2 class="section-title font-cinzel">
+          <span class="gold-gradient-text">Annonce de Décès</span>
+        </h2>
+        
+        <p class="section-intro-text">
+          Pour finir les rituels et cérémonies traditionnelles d’inhumation et célébrer l’anniversaire de décès de son beau-père.
+        </p>
+
+        <!-- Photo 4 du Défunt -->
+        <div class="photo-portrait-frame">
+          <img src="Annoces de déces thierry/Photo 4.jpeg" alt="Thierry DAVAKAN - Cérémonie">
+        </div>
+        <div style="text-align: center; margin: 10px 0 24px;">
+          <h3 class="font-cinzel" style="font-size: 20px; color: #FFF;">Thierry DAVAKAN</h3>
+          <div style="font-size: 13px; color: var(--gold-light); text-transform: uppercase; letter-spacing: 1.5px;">décédé le 27 juillet 2025</div>
+        </div>
+
+        <div class="floral-divider">
+          <div class="line"></div>
+          <span>🕊️</span>
+          <div class="line"></div>
+        </div>
+
+        <!-- Les Hôtes : Monsieur KPONHINTO Jacques et son Épouse Julie DAVAKAN -->
+        <div class="couple-hosts-card">
+          <div class="photo-portrait-frame" style="max-width: 320px; margin: 0 auto 14px;">
+            <img src="Annoces de déces thierry/Photo du couple.jpeg" alt="Monsieur KPONHINTO Jacques et son Épouse Julie DAVAKAN">
+          </div>
+          <div class="couple-names-title font-cinzel">
+            Monsieur KPONHINTO Jacques<br>& son Épouse Julie DAVAKAN
+          </div>
+          <p class="invitation-quote-text">
+            « Seront très heureux de vous compter parmi leurs illustres invités et de vous voir à leurs côtés en ces moments de grandes douleurs qui se dérouleront selon le programme suivant : »
+          </p>
+        </div>
+
+        <!-- Programme des Manifestations -->
+        <div class="program-timeline">
+          <!-- Jeudi 17 Décembre 2026 -->
+          <div class="program-day-card">
+            <div class="program-day-header font-cinzel">
+              <span>📅</span> Jeudi 17 Décembre 2026
+            </div>
+            <div class="program-event-line">
+              <span class="program-hour">10 heures :</span>
+              <span>Cérémonies de Avizinli, agon et autres célébrations dans la maison mortuaire à Mougnon</span>
+            </div>
+          </div>
+
+          <!-- Vendredi 18 Décembre 2026 -->
+          <div class="program-day-card">
+            <div class="program-day-header font-cinzel">
+              <span>🕯️</span> Vendredi 18 Décembre 2026
+            </div>
+            <div class="program-event-line">
+              <span class="program-hour">20 heures :</span>
+              <span>Veillée de prières et de chants dans la maison mortuaire</span>
+            </div>
+          </div>
+
+          <!-- Samedi 19 Décembre 2026 -->
+          <div class="program-day-card">
+            <div class="program-day-header font-cinzel">
+              <span>⛪</span> Samedi 19 Décembre 2026
+            </div>
+            <div class="program-event-line">
+              <span class="program-hour">10 heures :</span>
+              <span>Messe d’actions de grâce en l’Église Notre Dame des Apôtres de Mougnon</span>
+            </div>
+            <div class="program-event-line" style="margin-top: 8px;">
+              <span class="program-hour">13 heures :</span>
+              <span>Réception solennelle des invités</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bouton Ajouter au Calendrier -->
+        <div style="margin-top: 20px;">
+          <button class="btn-action-primary" onclick="addCeremonyToCalendar()">
+            <span>📅</span> Noter dans mon Agenda
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Section Localisation & Itinéraire -->
+    <div class="double-bezel">
+      <div class="bezel-core">
+        <h2 class="section-title font-cinzel">
+          <span class="gold-gradient-text">Localisation des Cérémonies</span>
+        </h2>
+        <p style="text-align: center; font-size: 13px; color: #9CA3AF; margin-bottom: 16px;">
+          Maison Mortuaire & Église Notre Dame des Apôtres • Mougnon (Bénin)
+        </p>
+
+        <div class="location-box">
+          <div style="font-size: 32px; margin-bottom: 6px;">📍</div>
+          <h4 class="font-cinzel" style="font-size: 16px; color: #FFF;">Mougnon, République du Bénin</h4>
+          <p style="font-size: 12.5px; color: #CBD5E1; margin: 6px 0 14px;">
+            Cliquez ci-dessous pour être dirigé directement vers le lieu précis des manifestations via Google Maps ou Waze.
+          </p>
+
+          <div class="map-preview-frame">
+            <iframe src="https://maps.google.com/maps?q=Mougnon,Benin&t=&z=13&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+          </div>
+
+          <a href="https://maps.google.com/?q=Mougnon,B%C3%A9nin" target="_blank" class="btn-action-primary" style="margin-top: 10px;">
+            <span>🧭</span> Ouvrir l'Itinéraire Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Photo de Pagne de la Cérémonie -->
+    <div class="double-bezel">
+      <div class="bezel-core">
+        <h2 class="section-title font-cinzel">
+          <span class="gold-gradient-text">Pagne de la Cérémonie</span>
+        </h2>
+        <p style="text-align: center; font-size: 13px; color: #9CA3AF; margin-bottom: 18px;">
+          Commandez le pagne officiel de l'hommage en un clic
+        </p>
+
+        <!-- Carte Pagne Cliquable -->
+        <div class="pagne-card" onclick="orderPagneWhatsApp()" title="Cliquez pour commander le pagne sur WhatsApp">
+          <img src="Annoces de déces thierry/photo de pagne de la cérémonie.jpeg" alt="Photo de pagne de la cérémonie">
+          
+          <div class="pagne-badge-floating">
+            <div>
+              <div style="font-size: 11px; text-transform: uppercase; color: #AAA; letter-spacing: 1px;">Tarif Officiel</div>
+              <div class="pagne-price">Demi pièce = 6.500 F CFA</div>
+            </div>
+            <div style="background: #25D366; color: #FFF; padding: 6px 12px; border-radius: 9999px; font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 4px;">
+              <span>Commander</span> 💬
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px;">
+          <a href="https://wa.me/22957070352?text=Bonjour,%20je%20souhaite%20commander%20le%20pagne%20de%20la%20c%C3%A9r%C3%A9monie%20en%20m%C3%A9moire%20de%20Thierry%20DAVAKAN%20(Demi%20pi%C3%A8ce%20=%206.500%20F%20CFA)" target="_blank" class="btn-action-primary btn-whatsapp-green">
+            <span>💬</span> Commander le Pagne (+229 57 07 03 52)
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Confirmer Votre Présence -->
+    <div class="double-bezel">
+      <div class="bezel-core">
+        <h2 class="section-title font-cinzel">
+          <span class="gold-gradient-text">Confirmer Votre Présence</span>
+        </h2>
+        <p style="text-align: center; font-size: 13px; color: #9CA3AF; margin-bottom: 20px;">
+          Veuillez notifier votre présence auprès de la famille :
+        </p>
+
+        <div class="rsvp-split-grid">
+          <!-- Chez la femme -->
+          <a href="https://wa.me/22957070352?text=Bonjour,%20je%20confirme%20ma%20pr%C3%A9sence%20aux%20obs%C3%A8ques%20de%20Thierry%20DAVAKAN%20(Chez%20la%20femme)" target="_blank" class="rsvp-contact-card">
+            <div class="rsvp-avatar-circle">🌺</div>
+            <div class="rsvp-card-title font-cinzel">Chez la femme</div>
+            <div class="rsvp-card-number">+229 57 07 03 52</div>
+            <div class="rsvp-btn-mini">
+              <span>WhatsApp</span> 💬
+            </div>
+          </a>
+
+          <!-- Chez le mari -->
+          <a href="https://wa.me/22990030152?text=Bonjour,%20je%20confirme%20ma%20pr%C3%A9sence%20aux%20obs%C3%A8ques%20de%20Thierry%20DAVAKAN%20(Chez%20le%20mari)" target="_blank" class="rsvp-contact-card">
+            <div class="rsvp-avatar-circle">👔</div>
+            <div class="rsvp-card-title font-cinzel">Chez le mari</div>
+            <div class="rsvp-card-number">+229 90 03 01 52</div>
+            <div class="rsvp-btn-mini">
+              <span>WhatsApp</span> 💬
+            </div>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Section Carousel Vidéo (3 Vidéos) -->
+    <div class="double-bezel">
+      <div class="bezel-core">
+        <h2 class="section-title font-cinzel">
+          <span class="gold-gradient-text">Vidéos d'Hommage & Chants</span>
+        </h2>
+        <p style="text-align: center; font-size: 13px; color: #9CA3AF; margin-bottom: 16px;">
+          Sélection de louanges et de méditations
+        </p>
+
+        <div class="video-carousel-wrapper">
+          <div class="video-main-player">
+            <iframe id="videoPlayerFrame" src="https://www.youtube.com/embed/nutqAFlsD9Y?enablejsapi=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+
+          <div class="video-thumbs-row">
+            <button class="video-thumb-btn active" onclick="switchVideo('nutqAFlsD9Y', this)">
+              ▶️ Vidéo 1<br><span style="font-weight:400; font-size:10px;">Adieu (Meiitod)</span>
+            </button>
+            <button class="video-thumb-btn" onclick="switchVideo('7IAntyvRyU4', this)">
+              ▶️ Vidéo 2<br><span style="font-weight:400; font-size:10px;">Chants d'Espérance</span>
+            </button>
+            <button class="video-thumb-btn" onclick="switchVideo('BZwsqPopRMk', this)">
+              ▶️ Vidéo 3<br><span style="font-weight:400; font-size:10px;">Hommage Solennel</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="memorial-footer">
+      <div class="font-cinzel" style="font-size: 15px; color: var(--gold-light); margin-bottom: 8px;">
+        Thierry DAVAKAN • À Jamais Dans Nos Cœurs
+      </div>
+      <p>« Que son âme repose en paix dans la grâce éternelle du Tout-Puissant. »</p>
+      <div style="margin-top: 14px; font-size: 11px; opacity: 0.6;">
+        Faire-Part Numérique d'Exception • Familles DAVAKAN & KPONHINTO
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- SCRIPT THREE.JS 3D & LOGIQUE INTERACTIVE -->
+  <script>
+    /* ========================================================
+       1. SCÈNE 3D THREE.JS - PARTICULES DE LUMIÈRE & PÉTALES
+       ======================================================== */
+    const canvas = document.getElementById('three-bg');
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    // Particules de poussière dorée et étincelles célestes
+    const particleCount = 200;
+    const geometry = new THREE.BufferGeometry();
+    const positions = new Float32Array(particleCount * 3);
+    const scales = new Float32Array(particleCount);
+
+    for (let i = 0; i < particleCount; i++) {
+      positions[i * 3] = (Math.random() - 0.5) * 20;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 30;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 15;
+      scales[i] = Math.random() * 0.8 + 0.2;
+    }
+
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+    // Matériau lumineux doux
+    const material = new THREE.PointsMaterial({
+      color: 0xD4AF37,
+      size: 0.12,
+      transparent: true,
+      opacity: 0.65,
+      blending: THREE.AdditiveBlending
+    });
+
+    const particles = new THREE.Points(geometry, material);
+    scene.add(particles);
+
+    // Lumière tamisée
+    const ambientLight = new THREE.AmbientLight(0xfff5e6, 0.8);
+    scene.add(ambientLight);
+
+    camera.position.z = 10;
+
+    let mouseX = 0, mouseY = 0;
+    window.addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 0.5;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 0.5;
+    });
+
+    function animate3D() {
+      requestAnimationFrame(animate3D);
+
+      const positions = geometry.attributes.position.array;
+      for (let i = 1; i < particleCount * 3; i += 3) {
+        positions[i] += 0.015; // Flottement vers le haut
+        if (positions[i] > 15) positions[i] = -15;
+      }
+      geometry.attributes.position.needsUpdate = true;
+
+      particles.rotation.y += 0.0008;
+      particles.rotation.x = mouseY * 0.2;
+      particles.rotation.y += mouseX * 0.005;
+
+      renderer.render(scene, camera);
+    }
+    animate3D();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    /* ========================================================
+       2. CAROUSEL HERO (3 PHOTOS HERO)
+       ======================================================== */
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.carousel-slide');
+    const dots = document.querySelectorAll('.carousel-dot');
+    let carouselTimer = null;
+
+    function showSlide(index) {
+      slides.forEach((s, i) => {
+        s.classList.toggle('active', i === index);
+      });
+      dots.forEach((d, i) => {
+        d.classList.toggle('active', i === index);
+      });
+      currentSlide = index;
+    }
+
+    function nextSlide() {
+      showSlide((currentSlide + 1) % slides.length);
+    }
+
+    function prevSlide() {
+      showSlide((currentSlide - 1 + slides.length) % slides.length);
+    }
+
+    function goToSlide(index) {
+      showSlide(index);
+      resetCarouselTimer();
+    }
+
+    function resetCarouselTimer() {
+      if (carouselTimer) clearInterval(carouselTimer);
+      carouselTimer = setInterval(nextSlide, 4500);
+    }
+
+    resetCarouselTimer();
+
+    /* ========================================================
+       3. LECTEUR AUDIO (« ADIEU DE MEIITOD ») & MOTEUR HYBRIDE
+       ======================================================== */
+    let isMusicPlaying = false;
+    let ytPlayer = null;
+    let webAudioCtx = null;
+    let webAudioTimer = null;
+
+    // Synthétiseur d'harmonie funèbre émouvante (G mineur / D mineur solennel)
+    const solemnChords = [
+      [196.00, 233.08, 293.66, 392.00], // Gm
+      [174.61, 220.00, 261.63, 349.23], // F
+      [155.56, 196.00, 233.08, 311.13], // Eb
+      [146.83, 220.00, 293.66, 369.99]  // D
+    ];
+    let currentChordIdx = 0;
+
+    function playSolemnNote(freq, delay = 0, duration = 4.0) {
+      if (!webAudioCtx) return;
+      const now = webAudioCtx.currentTime + delay;
+      const osc = webAudioCtx.createOscillator();
+      const gain = webAudioCtx.createGain();
+      
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0, now);
+      gain.gain.linearRampToValueAtTime(0.08, now + 0.1);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(webAudioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + duration + 0.1);
+    }
+
+    function triggerSolemnArpeggio() {
+      if (!isMusicPlaying) return;
+      const chord = solemnChords[currentChordIdx];
+      chord.forEach((f, idx) => {
+        playSolemnNote(f, idx * 0.4, 4.5);
+        if (idx === 0) playSolemnNote(f / 2, 0, 5.0); // Basse profonde
+      });
+      currentChordIdx = (currentChordIdx + 1) % solemnChords.length;
+    }
+
+    function startWebAudioFallback() {
+      if (!webAudioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        webAudioCtx = new AudioContext();
+      }
+      if (webAudioCtx.state === 'suspended') {
+        webAudioCtx.resume();
+      }
+      triggerSolemnArpeggio();
+      if (!webAudioTimer) {
+        webAudioTimer = setInterval(triggerSolemnArpeggio, 3600);
+      }
+    }
+
+    function stopWebAudioFallback() {
+      if (webAudioTimer) {
+        clearInterval(webAudioTimer);
+        webAudioTimer = null;
+      }
+    }
+
+    // Chargement API YouTube IFrame (si HTTP / autorisé)
+    const tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    const firstScriptTag = document.getElementsByTagName('script')[0];
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+    window.onYouTubeIframeAPIReady = function() {
+      try {
+        ytPlayer = new YT.Player('yt-audio-player', {
+          height: '1',
+          width: '1',
+          videoId: 'nutqAFlsD9Y',
+          playerVars: {
+            'autoplay': 1,
+            'controls': 0,
+            'loop': 1,
+            'playlist': 'nutqAFlsD9Y'
+          },
+          events: {
+            'onReady': onPlayerReady,
+            'onStateChange': onPlayerStateChange,
+            'onError': onPlayerError
+          }
+        });
+      } catch (e) {
+        console.log("YouTube Player offline, fallback to Web Audio", e);
+      }
+    };
+
+    function onPlayerError() {
+      // Si YouTube renvoie l'erreur 153 (file://), le moteur bascule automatiquement
+      console.log("YouTube embed error on file://, switching to WebAudio tribute");
+      startWebAudioFallback();
+    }
+
+    function onPlayerReady(event) {
+      const playPromise = event.target.playVideo();
+      setTimeout(() => {
+        if (ytPlayer && typeof ytPlayer.getPlayerState === 'function') {
+          const state = ytPlayer.getPlayerState();
+          if (state === 1) setMusicPlayingState(true);
+        }
+      }, 1000);
+    }
+
+    function onPlayerStateChange(event) {
+      if (event.data === 1) setMusicPlayingState(true);
+      else if (event.data === 2) setMusicPlayingState(false);
+    }
+
+    function setMusicPlayingState(playing) {
+      isMusicPlaying = playing;
+      const card = document.getElementById('audioPlayerCard');
+      const disc = document.getElementById('audioDisc');
+      const playIcon = document.getElementById('playIcon');
+      const pauseIcon = document.getElementById('pauseIcon');
+      const pill = document.getElementById('audioNoticePill');
+
+      if (playing) {
+        card.classList.add('is-playing');
+        disc.classList.add('rotating');
+        playIcon.style.display = 'none';
+        pauseIcon.style.display = 'block';
+        pill.classList.add('hidden');
+      } else {
+        card.classList.remove('is-playing');
+        disc.classList.remove('rotating');
+        playIcon.style.display = 'block';
+        pauseIcon.style.display = 'none';
+      }
+    }
+
+    function togglePlayMusic() {
+      if (isMusicPlaying) pauseMusic();
+      else playMusic();
+    }
+
+    function playMusic() {
+      let ytStarted = false;
+      if (ytPlayer && typeof ytPlayer.playVideo === 'function') {
+        try {
+          ytPlayer.playVideo();
+          ytStarted = true;
+        } catch (e) {}
+      }
+      startWebAudioFallback();
+      setMusicPlayingState(true);
+      document.getElementById('audioNoticePill').classList.add('hidden');
+    }
+
+    function pauseMusic() {
+      if (ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+        try { ytPlayer.pauseVideo(); } catch (e) {}
+      }
+      stopWebAudioFallback();
+      setMusicPlayingState(false);
+    }
+
+    // Déclenchement automatique au premier clic n'importe où si l'autoplay a été bloqué
+    let initialTouchDone = false;
+    document.addEventListener('click', () => {
+      if (!initialTouchDone && !isMusicPlaying) {
+        initialTouchDone = true;
+        playMusic();
+      }
+    }, { once: true });
+
+    /* ========================================================
+       4. BOUGIE DE PRIÈRE ANIMÉE & EFFET D'HOMMAGE
+       ======================================================== */
+    let candleCount = 1428;
+    function lightPrayerCandle() {
+      candleCount++;
+      document.getElementById('candleCountText').textContent = candleCount.toLocaleString('fr-FR') + ' bougies allumées • Merci pour vos prières';
+      
+      // Explosion de pétales dorés
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 40,
+          spread: 60,
+          origin: { y: 0.5 },
+          colors: ['#D4AF37', '#FF9E2C', '#FFFFFF', '#F7E7CE']
+        });
+      }
+    }
+
+    /* ========================================================
+       5. COMMANDE DE PAGNE DE CÉRÉMONIE (WHATSAPP)
+       ======================================================== */
+    function orderPagneWhatsApp() {
+      const url = "https://wa.me/22957070352?text=" + encodeURIComponent("Bonjour, je souhaite commander le pagne de la cérémonie en mémoire de Thierry DAVAKAN (Demi pièce = 6.500 F CFA)");
+      window.open(url, '_blank');
+    }
+
+    /* ========================================================
+       6. CAROUSEL VIDÉO INTERACTIF
+       ======================================================== */
+    function switchVideo(videoId, btn) {
+      document.querySelectorAll('.video-thumb-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const frame = document.getElementById('videoPlayerFrame');
+      frame.src = "https://www.youtube.com/embed/" + videoId + "?autoplay=1&enablejsapi=1";
+      
+      // Si la musique de fond tournait, on la met en pause pour écouter la vidéo
+      pauseMusic();
+    }
+
+    /* ========================================================
+       7. AJOUT AU CALENDRIER (.ICS / GOOGLE)
+       ======================================================== */
+    function addCeremonyToCalendar() {
+      const title = "Obsèques & Célébration Thierry DAVAKAN";
+      const desc = "Cérémonies traditionnelles et Messe d'actions de grâce en mémoire de Thierry DAVAKAN à Mougnon.";
+      const loc = "Mougnon, République du Bénin";
+      const start = "20261217T100000Z";
+      const end = "20261219T180000Z";
+      
+      const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${start}/${end}&details=${encodeURIComponent(desc)}&location=${encodeURIComponent(loc)}`;
+      window.open(gcalUrl, '_blank');
+    }
+  </script>
+</body>
+</html>

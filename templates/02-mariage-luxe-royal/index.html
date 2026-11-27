@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Victoria & Henri | Mariage Royal & Haute Couture</title>
+  <link rel="stylesheet" href="../../assets/css/common.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Montserrat:wght@200;300;400;500;600&display=swap');
+
+    :root {
+      --bg-dark: #0D0E12;
+      --bg-card: #15171E;
+      --gold-royal: #E6CA65;
+      --gold-dark: #9D812D;
+      --gold-gradient: linear-gradient(135deg, #FDF0CD 0%, #D4AF37 50%, #996515 100%);
+      --text-light: #EDEDED;
+      --text-muted: #8E929E;
+    }
+
+    body {
+      background-color: #07080A;
+      color: var(--text-light);
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .font-cinzel {
+      font-family: 'Cinzel', serif;
+    }
+
+    .invitation-container {
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--bg-dark);
+      min-height: 100vh;
+      border-left: 1px solid rgba(230, 202, 101, 0.15);
+      border-right: 1px solid rgba(230, 202, 101, 0.15);
+      box-shadow: 0 0 60px rgba(0,0,0,0.8);
+      position: relative;
+    }
+
+    /* Bordure or dorée noble */
+    .royal-border {
+      border: 1px solid rgba(230, 202, 101, 0.3);
+      position: relative;
+      background: var(--bg-card);
+      border-radius: 4px;
+    }
+
+    .royal-border::after {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border: 1px dashed rgba(230, 202, 101, 0.2);
+      pointer-events: none;
+    }
+
+    .gold-text {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Hero Royal */
+    .hero-royal {
+      padding: 80px 24px 50px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 20%, #20232D 0%, #0D0E12 80%);
+      border-bottom: 1px solid rgba(230, 202, 101, 0.2);
+    }
+
+    .monogram-crest {
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 24px;
+      border: 1.5px solid var(--gold-royal);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 25px rgba(230, 202, 101, 0.25);
+      position: relative;
+    }
+
+    .monogram-crest::before {
+      content: '♛';
+      position: absolute;
+      top: -16px;
+      font-size: 20px;
+      color: var(--gold-royal);
+    }
+
+    .monogram-text {
+      font-family: 'Cinzel', serif;
+      font-size: 32px;
+      color: var(--gold-royal);
+      letter-spacing: 2px;
+    }
+
+    .hero-title {
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    /* Section Cards */
+    .section-royal {
+      padding: 40px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-heading h2 {
+      font-size: 22px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .section-heading .divider {
+      width: 40px;
+      height: 2px;
+      background: var(--gold-royal);
+      margin: 10px auto 0;
+    }
+
+    /* Compte à rebours noir & or */
+    .countdown-royal {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    .cd-royal-box {
+      width: 70px;
+      padding: 14px 6px;
+      background: #141720;
+      border: 1px solid rgba(230, 202, 101, 0.3);
+      border-radius: 4px;
+      text-align: center;
+    }
+
+    .cd-royal-num {
+      font-family: 'Cinzel', serif;
+      font-size: 26px;
+      color: var(--gold-royal);
+      display: block;
+      font-weight: 700;
+    }
+
+    .cd-royal-label {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+    }
+
+    /* Boutons Black Tie */
+    .btn-gold {
+      background: var(--gold-gradient);
+      color: #000;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 16px 28px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 4px 20px rgba(230, 202, 101, 0.3);
+      transition: all 0.3s;
+    }
+
+    .btn-gold:hover {
+      box-shadow: 0 6px 30px rgba(230, 202, 101, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-gold {
+      background: transparent;
+      border: 1px solid var(--gold-royal);
+      color: var(--gold-royal);
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 12px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s;
+    }
+
+    .btn-outline-gold:hover {
+      background: rgba(230, 202, 101, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* Formulaire RSVP Sombre */
+    .form-dark-input, .form-dark-select, .form-dark-textarea {
+      width: 100%;
+      padding: 14px 16px;
+      background: #0E1015;
+      border: 1px solid rgba(230, 202, 101, 0.25);
+      color: #FFF;
+      font-family: inherit;
+      border-radius: 4px;
+      font-size: 13px;
+      margin-top: 6px;
+      outline: none;
+      transition: border 0.3s;
+    }
+
+    .form-dark-input:focus, .form-dark-select:focus, .form-dark-textarea:focus {
+      border-color: var(--gold-royal);
+      box-shadow: 0 0 10px rgba(230, 202, 101, 0.2);
+    }
+
+    /* Menu Gastronomique */
+    .menu-card {
+      padding: 20px;
+      background: #11131A;
+      border-left: 2px solid var(--gold-royal);
+      margin-bottom: 14px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .menu-course-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold-royal);
+      font-weight: 600;
+    }
+
+    .menu-dish-name {
+      font-size: 15px;
+      margin-top: 4px;
+      color: #FFF;
+      font-weight: 500;
+    }
+
+    .menu-dish-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Overlay Ruban Soie & Enveloppe Royale -->
+  <div class="envelope-overlay" id="envelopeOverlay" style="background: radial-gradient(circle at center, #191B22 0%, #07080A 100%);">
+    <div class="envelope-wrapper" id="envelopeWrapper" onclick="openEnvelope()" style="border: 1px solid rgba(230, 202, 101, 0.4);">
+      <div class="envelope-flap-top" style="border-top-color: #12141A;"></div>
+      <div class="envelope-body" style="background: #101217; border: 1px solid rgba(230, 202, 101, 0.2);">
+        <div style="color: var(--gold-royal); font-size: 24px; margin-bottom: 8px;">♛</div>
+        <div class="font-cinzel" style="font-size: 22px; color: var(--gold-royal); letter-spacing: 4px; margin-bottom: 40px;">
+          VICTORIA & HENRI
+        </div>
+        <div style="font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #8E929E;">
+          PARIS • OCTOBRE 2027
+        </div>
+      </div>
+      <div class="wax-seal" id="waxSeal" style="background: radial-gradient(circle at 35% 35%, #D4AF37 0%, #AA771C 60%, #5B4009 100%); box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);">
+        <div class="wax-seal-inner" style="color: #000; font-family: 'Cinzel', serif; font-weight: 900; font-size: 20px; border-color: rgba(0,0,0,0.3);">
+          VH
+        </div>
+      </div>
+    </div>
+    <div class="envelope-hint" style="color: var(--gold-royal);">Touchez le sceau doré pour dévoiler l'invitation d'honneur</div>
+  </div>
+
+  <!-- Bouton Sonore Flottant -->
+  <button class="floating-audio-btn" id="audioBtn" style="background: rgba(16, 18, 24, 0.85); border-color: var(--gold-royal);" onclick="toggleAudio()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="stroke: var(--gold-royal);">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+    </svg>
+  </button>
+
+  <main class="invitation-container">
+
+    <!-- En-tête Prestige -->
+    <header class="hero-royal">
+      <div class="monogram-crest">
+        <span class="monogram-text">V&H</span>
+      </div>
+
+      <div style="font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold-royal); margin-bottom: 12px;">
+        Union Sacrée
+      </div>
+
+      <h1 class="hero-title font-cinzel">
+        <span class="gold-text">VICTORIA</span><br>
+        <span style="font-size: 22px; color: #FFF; font-weight: 300; letter-spacing: 8px;">ET</span><br>
+        <span class="gold-text">HENRI</span>
+      </h1>
+
+      <p style="font-size: 13px; color: var(--text-muted); max-width: 380px; margin: 18px auto 0; line-height: 1.8;">
+        Ont l'insigne honneur de vous convier à la célébration de leur mariage en la Ville Lumière.
+      </p>
+
+      <div style="margin-top: 24px; font-family: 'Cinzel', serif; font-size: 15px; letter-spacing: 4px; color: #FFF;">
+        SAMEDI 16 OCTOBRE 2027
+      </div>
+    </header>
+
+    <!-- Compte à rebours prestige -->
+    <section class="section-royal" style="text-align: center;">
+      <div class="section-heading">
+        <h2 class="font-cinzel gold-text">Compte à Rebours</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="countdown-royal">
+        <div class="cd-royal-box">
+          <span class="cd-royal-num" id="cd-days">00</span>
+          <span class="cd-royal-label">Jours</span>
+        </div>
+        <div class="cd-royal-box">
+          <span class="cd-royal-num" id="cd-hours">00</span>
+          <span class="cd-royal-label">Heures</span>
+        </div>
+        <div class="cd-royal-box">
+          <span class="cd-royal-num" id="cd-mins">00</span>
+          <span class="cd-royal-label">Minutes</span>
+        </div>
+        <div class="cd-royal-box">
+          <span class="cd-royal-num" id="cd-secs">00</span>
+          <span class="cd-royal-label">Secondes</span>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: center; gap: 12px; margin-top: 20px;">
+        <button class="btn-outline-gold" onclick="addToGoogleCal()">
+          📅 Google Agenda
+        </button>
+        <button class="btn-outline-gold" onclick="downloadICS()">
+          📥 Fichier .ICS Apple
+        </button>
+      </div>
+    </section>
+
+    <!-- Festivités sur le Week-end -->
+    <section class="section-royal">
+      <div class="section-heading">
+        <h2 class="font-cinzel gold-text">Programme des Festivités</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="royal-border" style="padding: 24px; margin-bottom: 20px;">
+        <div style="color: var(--gold-royal); font-size: 12px; letter-spacing: 2px; font-weight: 700; text-transform: uppercase;">
+          Vendredi 15 Octobre • 19h00
+        </div>
+        <h3 class="font-cinzel" style="font-size: 16px; margin: 6px 0; color: #FFF;">Cocktail de Bienvenue Privé</h3>
+        <p style="font-size: 12px; color: var(--text-muted); line-height: 1.6;">
+          Rooftop de l'Hôtel de Crillon, Place de la Concorde. Champagne millésimé et vue imprenable sur la Tour Eiffel.
+        </p>
+      </div>
+
+      <div class="royal-border" style="padding: 24px; margin-bottom: 20px;">
+        <div style="color: var(--gold-royal); font-size: 12px; letter-spacing: 2px; font-weight: 700; text-transform: uppercase;">
+          Samedi 16 Octobre • 15h30
+        </div>
+        <h3 class="font-cinzel" style="font-size: 16px; margin: 6px 0; color: #FFF;">Messe Solennelle & Grande Réception</h3>
+        <p style="font-size: 12px; color: var(--text-muted); line-height: 1.6;">
+          Célébration à la Basilique Sainte-Clotilde, suivie du Grand Gala sous les dorures du Palais Garnier.
+        </p>
+      </div>
+
+      <div class="royal-border" style="padding: 24px;">
+        <div style="color: var(--gold-royal); font-size: 12px; letter-spacing: 2px; font-weight: 700; text-transform: uppercase;">
+          Dimanche 17 Octobre • 12h00
+        </div>
+        <h3 class="font-cinzel" style="font-size: 16px; margin: 6px 0; color: #FFF;">Brunch de Clôture & Jardin d'Hiver</h3>
+        <p style="font-size: 12px; color: var(--text-muted); line-height: 1.6;">
+          Buffet gastronomique et douceurs de la Maison Ladurée dans les salons privés.
+        </p>
+      </div>
+    </section>
+
+    <!-- Menu Gastronomique Étoilé -->
+    <section class="section-royal">
+      <div class="section-heading">
+        <h2 class="font-cinzel gold-text">Menu d'Exception</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-course-title">Pour Débuter</div>
+        <div class="menu-dish-name">Carpaccio de Saint-Jacques de Normandie</div>
+        <div class="menu-dish-desc">Agrumes confits, perles de caviar impérial et huile d'olive vierge au combawa.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-course-title">Le Plat de Résistance</div>
+        <div class="menu-dish-name">Filet de Bœuf Rossini & Jus Corsé à la Truffe Noire</div>
+        <div class="menu-dish-desc">Mousseline de panais fumée au bois de hêtre et légumes racines glacés au beurre noisette.</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-course-title">L'Écrin Sucré</div>
+        <div class="menu-dish-name">Sphère Royale Chocolat Grand Cru & Feuille d'Or</div>
+        <div class="menu-dish-desc">Cœur praliné noisette du Piémont, coulis tiède de caramel à la fleur de sel de Guérande.</div>
+      </div>
+    </section>
+
+    <!-- Dress Code Black Tie -->
+    <section class="section-royal" style="text-align: center;">
+      <div class="section-heading">
+        <h2 class="font-cinzel gold-text">Code Vestimentaire</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div style="font-family: 'Cinzel', serif; font-size: 18px; color: #FFF; margin-bottom: 8px;">
+        BLACK TIE & ÉLÉGANCE ABSOLUE
+      </div>
+      <p style="font-size: 12px; color: var(--text-muted); line-height: 1.8; max-width: 420px; margin: 0 auto;">
+        Messieurs : Smoking noir ou bleu nuit avec nœud papillon en soie.<br>
+        Mesdames : Robe longue de soirée ou haute couture. Bijoux et touches dorées bienvenus.
+      </p>
+    </section>
+
+    <!-- Conciergerie & Hôtels Partenaires -->
+    <section class="section-royal">
+      <div class="section-heading">
+        <h2 class="font-cinzel gold-text">Hébergements Recommandés</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="royal-border" style="padding: 18px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <div style="font-weight: 600; font-size: 14px; color: #FFF;">Hôtel Le Bristol Paris ★★★★★</div>
+          <div style="font-size: 11px; color: var(--text-muted);">Code promo privilégié : <strong style="color: var(--gold-royal);">ROYAL2027</strong></div>
+        </div>
+        <button class="btn-outline-gold" style="padding: 6px 12px; font-size: 11px;" onclick="InvitationUtils.copyText('ROYAL2027', 'Code ROYAL2027 copié !')">
+          Copier
+        </button>
+      </div>
+
+      <div class="royal-border" style="padding: 18px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <div style="font-weight: 600; font-size: 14px; color: #FFF;">The Westin Paris - Vendôme ★★★★</div>
+          <div style="font-size: 11px; color: var(--text-muted);">Code promo privilégié : <strong style="color: var(--gold-royal);">VHMARRIAGE</strong></div>
+        </div>
+        <button class="btn-outline-gold" style="padding: 6px 12px; font-size: 11px;" onclick="InvitationUtils.copyText('VHMARRIAGE', 'Code VHMARRIAGE copié !')">
+          Copier
+        </button>
+      </div>
+    </section>
+
+    <!-- Formulaire RSVP Prestige -->
+    <section class="section-royal" id="rsvp-section">
+      <div class="section-heading">
+        <h2 class="font-cinzel gold-text">Réponse de Présence</h2>
+        <div class="divider"></div>
+        <p style="font-size: 11px; color: var(--text-muted); margin-top: 10px; letter-spacing: 1.5px;">RÉPONSE ATTENDUE AVANT LE 1ER JUILLET 2027</p>
+      </div>
+
+      <form id="royalRsvpForm" onsubmit="handleRoyalRSVP(event)">
+        <div style="margin-bottom: 16px;">
+          <label style="font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-royal); font-weight: 600;">Votre Nom & Titre *</label>
+          <input type="text" id="royalGuestName" class="form-dark-input" placeholder="ex: Comte & Comtesse de Saint-Germain" required>
+        </div>
+
+        <div style="margin-bottom: 16px;">
+          <label style="font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-royal); font-weight: 600;">Honneur de votre présence *</label>
+          <select id="royalAttending" class="form-dark-select">
+            <option value="yes">Accepte avec grand honneur l'invitation</option>
+            <option value="no">Exprime ses sincères regrets de ne pouvoir être présent</option>
+          </select>
+        </div>
+
+        <div style="margin-bottom: 16px;">
+          <label style="font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-royal); font-weight: 600;">Nombre d'invités d'honneur</label>
+          <select id="royalGuestsCount" class="form-dark-select">
+            <option value="1">1 Personne</option>
+            <option value="2" selected>2 Personnes (avec accompagnateur)</option>
+          </select>
+        </div>
+
+        <div style="margin-bottom: 16px;">
+          <label style="font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-royal); font-weight: 600;">Préférence Culinaire</label>
+          <select id="royalDiet" class="form-dark-select">
+            <option value="classique">Menu Prestige (Filet de bœuf Rossini)</option>
+            <option value="pesco">Alternative Marine (Bar de ligne truffé)</option>
+            <option value="veggie">Création Végétalienne Gastronomique</option>
+          </select>
+        </div>
+
+        <div style="margin-bottom: 24px;">
+          <label style="font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-royal); font-weight: 600;">Hommage ou Message particulier</label>
+          <textarea id="royalMessage" class="form-dark-textarea" rows="3" placeholder="Votre message personnel à l'attention de Victoria & Henri..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-gold" style="width: 100%;">
+          Valider ma confirmation d'honneur
+        </button>
+
+        <button type="button" class="btn-gold" style="width: 100%; margin-top: 10px; background: #25D366; color: #FFF; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);" onclick="sendRoyalWhatsApp()">
+          Transmettre au Wedding Planner (WhatsApp)
+        </button>
+      </form>
+    </section>
+
+    <!-- Footer -->
+    <footer style="padding: 40px 24px; text-align: center; border-top: 1px solid rgba(230, 202, 101, 0.2); font-size: 11px; color: var(--text-muted); letter-spacing: 1.5px;">
+      <div class="font-cinzel gold-text" style="font-size: 16px; margin-bottom: 6px;">
+        VICTORIA & HENRI
+      </div>
+      <div>PARIS • 2027</div>
+    </footer>
+
+  </main>
+
+  <script src="../../assets/js/audio-synth.js"></script>
+  <script src="../../assets/js/utils.js"></script>
+  <script>
+    const audioPlayer = new AmbientMusicPlayer('corporate');
+
+    function toggleAudio() {
+      const btn = document.getElementById('audioBtn');
+      const isPlaying = audioPlayer.toggle();
+      if (isPlaying) {
+        btn.classList.add('playing');
+        InvitationUtils.showToast('🎵 Harmonie symphonique activée');
+      } else {
+        btn.classList.remove('playing');
+        InvitationUtils.showToast('Audio en pause');
+      }
+    }
+
+    function openEnvelope() {
+      const wrapper = document.getElementById('envelopeWrapper');
+      const overlay = document.getElementById('envelopeOverlay');
+      wrapper.classList.add('unfolding');
+      InvitationUtils.launchConfetti();
+      setTimeout(() => {
+        audioPlayer.start();
+        document.getElementById('audioBtn').classList.add('playing');
+      }, 600);
+      setTimeout(() => {
+        overlay.classList.add('opened');
+      }, 1200);
+    }
+
+    InvitationUtils.initCountdown('2027-10-16T15:30:00', {
+      daysId: 'cd-days',
+      hoursId: 'cd-hours',
+      minutesId: 'cd-mins',
+      secondsId: 'cd-secs'
+    });
+
+    const eventData = {
+      title: 'Mariage Royal de Victoria & Henri',
+      description: 'Messe solennelle à Sainte-Clotilde suivie du Gala au Palais Garnier.',
+      location: 'Basilique Sainte-Clotilde & Palais Garnier, Paris',
+      startDate: '2027-10-16T15:30:00',
+      endDate: '2027-10-17T05:00:00'
+    };
+
+    function addToGoogleCal() {
+      window.open(InvitationUtils.calendar.getGoogleCalendarUrl(eventData), '_blank');
+    }
+
+    function downloadICS() {
+      InvitationUtils.calendar.downloadICS({ ...eventData, filename: 'Mariage_Royal_Victoria_Henri.ics' });
+    }
+
+    function handleRoyalRSVP(e) {
+      e.preventDefault();
+      const guestName = document.getElementById('royalGuestName').value;
+      const attending = document.getElementById('royalAttending').value;
+      const guests = document.getElementById('royalGuestsCount').value;
+      const diet = document.getElementById('royalDiet').value;
+      const message = document.getElementById('royalMessage').value;
+
+      localStorage.setItem('royal_rsvp_' + Date.now(), JSON.stringify({ guestName, attending, guests, diet, message }));
+      InvitationUtils.launchConfetti();
+      InvitationUtils.showToast('✨ Réponse enregistrée avec distinction pour ' + guestName);
+    }
+
+    function sendRoyalWhatsApp() {
+      const guestName = document.getElementById('royalGuestName').value || 'Invité d\'Honneur';
+      const attending = document.getElementById('royalAttending').value;
+      const guests = document.getElementById('royalGuestsCount').value;
+      const diet = document.getElementById('royalDiet').value;
+      const message = document.getElementById('royalMessage').value;
+
+      InvitationUtils.sendRSVPViaWhatsApp({
+        phoneNumber: '+33698765432',
+        eventName: 'Mariage Royal Victoria & Henri',
+        guestName,
+        attending,
+        adults: guests,
+        diet,
+        message
+      });
+    }
+  </script>
+</body>
+</html>
