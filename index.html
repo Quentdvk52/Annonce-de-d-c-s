@@ -5,6 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <title>En Mémoire de Thierry DAVAKAN (19... - 2025) | Faire-Part & Célébration</title>
   
+  <!-- Métadonnées OpenGraph & Twitter Card (Aperçu Grand Format WhatsApp & Réseaux Sociaux) -->
+  <meta name="description" content="Célébration solennelle et faire-part interactif en mémoire de Thierry DAVAKAN. Retrouvez le programme officiel des cérémonies à Mougnon, l'hommage musical, l'itinéraire GPS, le plan de table 3D et confirmez votre présence.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Faire-Part Officiel • Thierry DAVAKAN">
+  <meta property="og:title" content="En Mémoire de Thierry DAVAKAN (décédé le 27 juillet 2025)">
+  <meta property="og:description" content="Célébration solennelle et faire-part interactif en mémoire de Thierry DAVAKAN. Programme officiel des cérémonies à Mougnon, hommage musical, réservation de place et confirmation de présence.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/Quentdvk52/Annonce-de-d-c-s/main/Annoces%20de%20d%C3%A9ces%20thierry/Photo%204.jpeg">
+  <meta property="og:image:secure_url" content="https://raw.githubusercontent.com/Quentdvk52/Annonce-de-d-c-s/main/Annoces%20de%20d%C3%A9ces%20thierry/Photo%204.jpeg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1194">
+  <meta property="og:image:height" content="1600">
+  <meta property="og:image:alt" content="Thierry DAVAKAN - Hommage et Célébration">
+  
+  <!-- Twitter Card Grand Format -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="En Mémoire de Thierry DAVAKAN (décédé le 27 juillet 2025)">
+  <meta name="twitter:description" content="Célébration solennelle et faire-part interactif en mémoire de Thierry DAVAKAN. Programme officiel des obsèques à Mougnon, hommage musical, plan de salle et réservation de place.">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/Quentdvk52/Annonce-de-d-c-s/main/Annoces%20de%20d%C3%A9ces%20thierry/Photo%204.jpeg">
+  
   <!-- Polices Haute Typographie -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -844,14 +864,427 @@
       transform: translateX(-50%) translateY(20px);
     }
 
-    /* Footer */
+    /* ========================================================
+       NOUVELLES SECTIONS : PLATS AU MENU & PLAN 3D & SERVICE
+       ======================================================== */
+    
+    /* Carrousel Plats au Menu */
+    .menu-carousel-wrapper {
+      position: relative;
+      margin: 20px 0;
+      overflow: hidden;
+      border-radius: 18px;
+    }
+
+    .menu-track {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding: 10px 4px 20px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .menu-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .dish-card {
+      flex: 0 0 260px;
+      background: rgba(14, 18, 28, 0.95);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+
+    .dish-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-primary);
+      box-shadow: 0 14px 30px rgba(212, 175, 55, 0.25);
+    }
+
+    .dish-img-box {
+      width: 100%;
+      height: 155px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dish-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .dish-card:hover .dish-img-box img {
+      transform: scale(1.08);
+    }
+
+    .dish-badge-num {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(10, 12, 18, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-light);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .dish-content {
+      padding: 16px;
+    }
+
+    .dish-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #FFF;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .dish-desc {
+      font-size: 12px;
+      color: #9CA3AF;
+      line-height: 1.5;
+    }
+
+    .menu-ctrl-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      padding: 0 4px;
+    }
+
+    .menu-nav-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(18, 22, 33, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .menu-nav-btn:hover {
+      background: var(--gold-primary);
+      color: #000;
+    }
+
+    /* Plan 3D de Salle (50 Tables x 6 Chaises) */
+    .seating-section-container {
+      margin: 18px 0;
+    }
+
+    .seating-legend {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      font-size: 12px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #D1D5DB;
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .legend-dot.avail { background: #34D399; box-shadow: 0 0 6px #34D399; }
+    .legend-dot.taken { background: #6B7280; opacity: 0.6; }
+    .legend-dot.selected { background: var(--gold-primary); box-shadow: 0 0 8px var(--gold-primary); }
+
+    /* Vue Scène 3D */
+    .seating-stage-indicator {
+      text-align: center;
+      padding: 10px 16px;
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0.05) 100%);
+      border: 1px dashed var(--gold-primary);
+      border-radius: 12px;
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .seating-viewport-3d {
+      position: relative;
+      background: radial-gradient(circle at 50% 20%, #171C2B 0%, #0B0E17 100%);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 20px;
+      padding: 24px 12px;
+      box-shadow: inset 0 0 30px rgba(0,0,0,0.8);
+      perspective: 1000px;
+      overflow: hidden;
+    }
+
+    .seating-grid-3d {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px 14px;
+      transform: rotateX(12deg);
+      transform-origin: top center;
+      transition: transform 0.5s ease;
+      max-height: 440px;
+      overflow-y: auto;
+      padding: 10px 4px;
+    }
+
+    @media (min-width: 480px) {
+      .seating-grid-3d {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px 16px;
+      }
+    }
+
+    /* Composant Table Ronde avec 6 Sièges Circulaires */
+    .table-round-unit {
+      position: relative;
+      width: 105px;
+      height: 105px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s;
+    }
+
+    .table-round-unit:hover {
+      transform: scale(1.05);
+    }
+
+    .table-center-disc {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #252D42 0%, #151A26 100%);
+      border: 2px solid var(--gold-primary);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.6), inset 0 2px 4px rgba(255,255,255,0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      cursor: pointer;
+    }
+
+    .table-center-num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+
+    .table-center-sub {
+      font-size: 8px;
+      color: #9CA3AF;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+    }
+
+    /* Les 6 Sièges */
+    .seat-node {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #2D3748;
+      border: 1.5px solid #4A5568;
+      color: #FFF;
+      font-size: 9px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+      z-index: 3;
+    }
+
+    .seat-node:hover {
+      transform: scale(1.25);
+    }
+
+    .seat-node.seat-avail {
+      background: #10B981;
+      border-color: #34D399;
+      box-shadow: 0 0 6px rgba(16, 185, 129, 0.6);
+    }
+
+    .seat-node.seat-taken {
+      background: #374151;
+      border-color: #4B5563;
+      color: #9CA3AF;
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    .seat-node.seat-selected {
+      background: var(--gold-primary) !important;
+      border-color: #FFF !important;
+      color: #000 !important;
+      box-shadow: 0 0 12px var(--gold-primary) !important;
+      transform: scale(1.3) !important;
+      animation: pulse-seat 1.2s infinite;
+    }
+
+    @keyframes pulse-seat {
+      0%, 100% { box-shadow: 0 0 8px var(--gold-primary); }
+      50% { box-shadow: 0 0 16px rgba(255, 215, 0, 0.9); }
+    }
+
+    /* Positionnement des 6 Chaises en Cercle */
+    .seat-pos-1 { top: 0px; left: 50%; transform: translateX(-50%); }
+    .seat-pos-2 { top: 20px; right: 4px; }
+    .seat-pos-3 { bottom: 20px; right: 4px; }
+    .seat-pos-4 { bottom: 0px; left: 50%; transform: translateX(-50%); }
+    .seat-pos-5 { bottom: 20px; left: 4px; }
+    .seat-pos-6 { top: 20px; left: 4px; }
+
+    /* Panneau Confirmation de Réservation */
+    .seat-confirm-box {
+      margin-top: 18px;
+      padding: 18px;
+      background: rgba(14, 18, 28, 0.95);
+      border: 1px solid var(--gold-primary);
+      border-radius: 16px;
+      text-align: center;
+      display: none;
+    }
+
+    .seat-confirm-box.active {
+      display: block;
+      animation: slide-up-seat 0.3s ease;
+    }
+
+    @keyframes slide-up-seat {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Service de Création Exclusive */
+    .agency-exclusive-card {
+      background: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.15) 0%, rgba(14, 18, 28, 0.95) 75%);
+      border: 1.5px solid var(--gold-primary);
+      border-radius: 24px;
+      padding: 30px 22px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.7), 0 0 30px rgba(212, 175, 55, 0.2);
+      margin: 10px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .agency-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      background: rgba(212, 175, 55, 0.18);
+      border: 1px solid var(--gold-primary);
+      border-radius: 9999px;
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .agency-main-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #FFF;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .agency-text-body {
+      font-size: 14px;
+      color: #D1D5DB;
+      line-height: 1.7;
+      max-width: 460px;
+      margin: 0 auto 22px;
+    }
+
+    .btn-agency-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 24px;
+      background: linear-gradient(135deg, #FFD700 0%, #D4AF37 50%, #996515 100%);
+      color: #0B0E14;
+      font-weight: 800;
+      font-size: 14.5px;
+      letter-spacing: 0.5px;
+      border-radius: 9999px;
+      text-decoration: none;
+      box-shadow: 0 8px 30px rgba(212, 175, 55, 0.45);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-agency-cta:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 35px rgba(212, 175, 55, 0.65);
+    }
+
+    /* Footer avec signature YEKPON DIGIT cliquable */
     .memorial-footer {
       text-align: center;
-      padding: 40px 10px 20px;
+      padding: 40px 10px 25px;
       color: #6B7280;
       font-size: 12px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       margin-top: 40px;
+    }
+
+    .signature-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--gold-light);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      margin-top: 10px;
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 9999px;
+      transition: all 0.3s;
+    }
+
+    .signature-link:hover {
+      background: rgba(212, 175, 55, 0.15);
+      border-color: var(--gold-primary);
+      transform: translateY(-2px);
     }
   </style>
 </head>
@@ -1188,14 +1621,240 @@
       </div>
     </div>
 
-    <!-- Footer -->
+    <!-- NOUVELLE SECTION 1 : Plats au Menu (Carrousel 10 Plats Défilement Automatique) -->
+    <div class="double-bezel">
+      <div class="bezel-core">
+        <h2 class="section-title font-cinzel">
+          <span class="gold-gradient-text">Plats au Menu</span>
+        </h2>
+        <p style="text-align: center; font-size: 13px; color: #9CA3AF; margin-bottom: 14px;">
+          Découvrez la sélection gastronomique raffinée servie lors de la réception solennelle
+        </p>
+
+        <div class="menu-carousel-wrapper" id="menuCarouselWrapper">
+          <div class="menu-track" id="menuTrack">
+            <!-- Plat 1 -->
+            <div class="dish-card">
+              <div class="dish-img-box">
+                <img src="https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=600&auto=format&fit=crop&q=80" alt="Amiwo au Poulet Bicyclette" loading="lazy">
+                <span class="dish-badge-num">Plat 01</span>
+              </div>
+              <div class="dish-content">
+                <h4 class="dish-title">Amiwo Royal & Poulet Bicyclette</h4>
+                <p class="dish-desc">Pâte rouge de maïs raffinée cuite au bouillon d'épices, accompagnée de poulet fermier doré au feu de bois.</p>
+              </div>
+            </div>
+
+            <!-- Plat 2 -->
+            <div class="dish-card">
+              <div class="dish-img-box">
+                <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=600&auto=format&fit=crop&q=80" alt="Poisson Capitaine Braisé" loading="lazy">
+                <span class="dish-badge-num">Plat 02</span>
+              </div>
+              <div class="dish-content">
+                <h4 class="dish-title">Capitaine Braisé & Alloco Doré</h4>
+                <p class="dish-desc">Filet de poisson frais mariné aux herbes aromatiques de l'Ouémé, servi avec bananes plantains croustillantes.</p>
+              </div>
+            </div>
+
+            <!-- Plat 3 -->
+            <div class="dish-card">
+              <div class="dish-img-box">
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&auto=format&fit=crop&q=80" alt="Igname Pilée Télibo" loading="lazy">
+                <span class="dish-badge-num">Plat 03</span>
+              </div>
+              <div class="dish-content">
+                <h4 class="dish-title">Igname Pilée & Sauce Egusi Royale</h4>
+                <p class="dish-desc">Télibo traditionnel pilé à la perfection, nappé d'une onctueuse sauce pistache aux poissons fumés.</p>
+              </div>
+            </div>
+
+            <!-- Plat 4 -->
+            <div class="dish-card">
+              <div class="dish-img-box">
+                <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&auto=format&fit=crop&q=80" alt="Riz Jollof de Célébration" loading="lazy">
+                <span class="dish-badge-num">Plat 04</span>
+              </div>
+              <div class="dish-content">
+                <h4 class="dish-title">Riz Jollof Festif aux Grillades</h4>
+                <p class="dish-desc">Riz parfumé mijoté dans une purée de tomates fraîches et poivrons doux, escorté de viandes rôties.</p>
+              </div>
+            </div>
+
+            <!-- Plat 5 -->
+            <div class="dish-card">
+              <div class="dish-img-box">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&auto=format&fit=crop&q=80" alt="Djenkoumé & Pintade Rôtie" loading="lazy">
+                <span class="dish-badge-num">Plat 05</span>
+              </div>
+              <div class="dish-content">
+                <h4 class="dish-title">Djenkoumé & Pintade Rôtie</h4>
+                <p class="dish-desc">Pâte de maïs dorée à la tomate et à l'huile rouge parfumée, servie avec pintade fermière dorée au four.</p>
+              </div>
+            </div>
+
+            <!-- Plat 6 -->
+            <div class="dish-card">
+              <div class="dish-img-box">
+                <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&auto=format&fit=crop&q=80" alt="Brochettes de Bœuf Suya" loading="lazy">
+                <span class="dish-badge-num">Plat 06</span>
+              </div>
+              <div class="dish-content">
+                <h4 class="dish-title">Brochettes de Bœuf Suya</h4>
+                <p class="dish-desc">Tendres pièces de bœuf mariné dans un mélange d'épices Kankankan et grillées sur braises ardentes.</p>
+              </div>
+            </div>
+
+            <!-- Plat 7 -->
+            <div class="dish-card">
+              <div class="dish-img-box">
+                <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&auto=format&fit=crop&q=80" alt="Salade Océane Avocat" loading="lazy">
+                <span class="dish-badge-num">Plat 07</span>
+              </div>
+              <div class="dish-content">
+                <h4 class="dish-title">Salade Fraîcheur & Crevettes</h4>
+                <p class="dish-desc">Mélange de jeunes pousses croquantes, dés d'avocats fondants du terroir et crevettes fraîches marinées.</p>
+              </div>
+            </div>
+
+            <!-- Plat 8 -->
+            <div class="dish-card">
+              <div class="dish-img-box">
+                <img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=600&auto=format&fit=crop&q=80" alt="Gibier en Sauce Graine" loading="lazy">
+                <span class="dish-badge-num">Plat 08</span>
+              </div>
+              <div class="dish-content">
+                <h4 class="dish-title">Gibier Braisé en Sauce Graine</h4>
+                <p class="dish-desc">Spécialité traditionnelle aux graines de palme mijotées avec aromates ancestraux et viandes choisies.</p>
+              </div>
+            </div>
+
+            <!-- Plat 9 -->
+            <div class="dish-card">
+              <div class="dish-img-box">
+                <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&auto=format&fit=crop&q=80" alt="Atassi Royal" loading="lazy">
+                <span class="dish-badge-num">Plat 09</span>
+              </div>
+              <div class="dish-content">
+                <h4 class="dish-title">Atassi Royal & Dja Maison</h4>
+                <p class="dish-desc">Harmonie de riz et haricots rouges sublimée par la sauce Dja authentique et poisson frit croustillant.</p>
+              </div>
+            </div>
+
+            <!-- Plat 10 -->
+            <div class="dish-card">
+              <div class="dish-img-box">
+                <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=600&auto=format&fit=crop&q=80" alt="Dessert Mangue Passion" loading="lazy">
+                <span class="dish-badge-num">Plat 10</span>
+              </div>
+              <div class="dish-content">
+                <h4 class="dish-title">Mousse Mangue-Passion & Fruits</h4>
+                <p class="dish-desc">Douceur sucrée rafraîchissante aux fruits exotiques du Bénin pour clôturer ce repas en toute délicatesse.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contrôles du Carrousel -->
+          <div class="menu-ctrl-bar">
+            <button class="menu-nav-btn" onclick="scrollMenu('left')" aria-label="Plat précédent">❮</button>
+            <div style="font-size: 11px; color: var(--gold-light); letter-spacing: 1.5px; text-transform: uppercase;">
+              Défilement automatique • 10 Plats
+            </div>
+            <button class="menu-nav-btn" onclick="scrollMenu('right')" aria-label="Plat suivant">❯</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOUVELLE SECTION 2 : Réserver sa Place (Plan 3D de Salle - 50 Tables Rondes x 6 Chaises = 300 Sièges) -->
+    <div class="double-bezel">
+      <div class="bezel-core">
+        <h2 class="section-title font-cinzel">
+          <span class="gold-gradient-text">Réserver sa Place</span>
+        </h2>
+        <p style="text-align: center; font-size: 13px; color: #9CA3AF; margin-bottom: 18px;">
+          Plan 3D interactif de la Grande Salle de Réception (50 Tables rondes • 300 Places)
+        </p>
+
+        <div class="seating-section-container">
+          <!-- Légende interactive façon vol aérien -->
+          <div class="seating-legend">
+            <div class="legend-item"><span class="legend-dot avail"></span> Siège Disponible</div>
+            <div class="legend-item"><span class="legend-dot taken"></span> Déjà Réservé</div>
+            <div class="legend-item"><span class="legend-dot selected"></span> Votre Sélection</div>
+          </div>
+
+          <!-- Indicateur Estrade / Table d'Honneur -->
+          <div class="seating-stage-indicator">
+            🏛️ ÉSTRADE & TABLE D'HONNEUR (FAMILLES KPONHINTO & DAVAKAN) 🏛️
+          </div>
+
+          <!-- Sélecteur rapide de zone -->
+          <div style="display: flex; gap: 8px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap;">
+            <button class="video-thumb-btn active" style="min-width: 70px; padding: 6px 12px;" onclick="filterZone('all', this)">Toutes</button>
+            <button class="video-thumb-btn" style="min-width: 70px; padding: 6px 12px;" onclick="filterZone('vip', this)">Zone Honneur (1-10)</button>
+            <button class="video-thumb-btn" style="min-width: 70px; padding: 6px 12px;" onclick="filterZone('famille', this)">Zone Famille (11-25)</button>
+            <button class="video-thumb-btn" style="min-width: 70px; padding: 6px 12px;" onclick="filterZone('invites', this)">Zone Invités (26-50)</button>
+          </div>
+
+          <!-- Viewport 3D avec perspective -->
+          <div class="seating-viewport-3d">
+            <div class="seating-grid-3d" id="seatingGrid">
+              <!-- Les 50 tables rondes et leurs 6 chaises sont générées dynamiquement en JS -->
+            </div>
+          </div>
+
+          <!-- Panneau Récapitulatif & Validation de Réservation -->
+          <div class="seat-confirm-box" id="seatConfirmBox">
+            <div style="font-size: 11px; text-transform: uppercase; color: var(--gold-primary); letter-spacing: 1.5px; font-weight: 800;">
+              Siège Sélectionné
+            </div>
+            <div style="font-size: 18px; font-weight: 800; color: #FFF; margin: 4px 0 12px;" id="selectedSeatLabel">
+              Table N° -- • Siège N° -
+            </div>
+            
+            <div style="margin-bottom: 14px;">
+              <input type="text" id="guestSeatName" placeholder="Entrez votre Nom & Prénom *" style="width: 100%; padding: 12px 16px; background: rgba(8, 10, 16, 0.85); border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 10px; color: #FFF; font-family: inherit; font-size: 13.5px; outline: none;">
+            </div>
+
+            <button type="button" class="btn-action-primary btn-whatsapp-green" onclick="confirmSeatBookingWhatsApp()">
+              <span>💬</span> Confirmer ma Place sur WhatsApp
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- NOUVELLE SECTION 3 : Service de Création Exclusive -->
+    <div class="agency-exclusive-card">
+      <div class="agency-badge">Service de Création Exclusive</div>
+      <h2 class="agency-main-title font-cinzel">
+        Vous Souhaitez une Invitation Digitale d'Exception ?
+      </h2>
+      <p class="agency-text-body">
+        Vous organisez des obsèques solennelles, un mariage grandiose, un anniversaire d'honneur ou une réception privée ? Offrez à vos invités une expérience interactive inoubliable avec musique, 3D, guidage GPS et partage WhatsApp instantané.
+      </p>
+      <a href="https://wa.me/2290148494906?text=Bonjour%20YEKPON%20DIGIT%2C%20j%27ai%20vu%20la%20magnifique%20invitation%20digitale%20d%27obs%C3%A8ques%20avec%20animation%203D%20et%20je%20souhaite%20commander%20une%20invitation%20sur-mesure%20pour%20mon%20%C3%A9v%C3%A9nement." target="_blank" class="btn-agency-cta">
+        <span>Commander Votre Invitation Sur-Mesure✨</span>
+      </a>
+    </div>
+
+    <!-- Footer Mis à Jour avec Attribution YEKPON DIGIT -->
     <footer class="memorial-footer">
       <div class="font-cinzel" style="font-size: 15px; color: var(--gold-light); margin-bottom: 8px;">
         Thierry DAVAKAN • À Jamais Dans Nos Cœurs
       </div>
       <p>« Que son âme repose en paix dans la grâce éternelle du Tout-Puissant. »</p>
-      <div style="margin-top: 14px; font-size: 11px; opacity: 0.6;">
+      <div style="margin-top: 14px; font-size: 11px; opacity: 0.7;">
         Faire-Part Numérique d'Exception • Familles DAVAKAN & KPONHINTO
+      </div>
+      
+      <div style="margin-top: 20px;">
+        <a href="https://wa.me/2290148494906?text=Bonjour%20YEKPON%20DIGIT%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20vos%20services%20de%20conception%20d%27invitations%20digitales%20sur-mesure." target="_blank" class="signature-link">
+          <span>⚡ Réalisé par YEKPON DIGIT</span>
+          <span style="font-size: 11px; opacity: 0.85;">(+229 01 48 49 49 06) 💬</span>
+        </a>
       </div>
     </footer>
 
@@ -1544,6 +2203,189 @@
       const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${start}/${end}&details=${encodeURIComponent(desc)}&location=${encodeURIComponent(loc)}`;
       window.open(gcalUrl, '_blank');
     }
+
+    /* ========================================================
+       8. DÉFILEMENT AUTOMATIQUE DU CARROUSEL « PLATS AU MENU »
+       ======================================================== */
+    const menuTrack = document.getElementById('menuTrack');
+    let menuAutoScrollSpeed = 1;
+    let isMenuHovered = false;
+
+    function autoScrollMenu() {
+      if (menuTrack && !isMenuHovered) {
+        menuTrack.scrollLeft += menuAutoScrollSpeed;
+        // Si on arrive au bout, on reboucle en douceur
+        if (menuTrack.scrollLeft >= menuTrack.scrollWidth - menuTrack.clientWidth - 2) {
+          menuTrack.scrollLeft = 0;
+        }
+      }
+      requestAnimationFrame(autoScrollMenu);
+    }
+    requestAnimationFrame(autoScrollMenu);
+
+    if (menuTrack) {
+      menuTrack.addEventListener('mouseenter', () => { isMenuHovered = true; });
+      menuTrack.addEventListener('mouseleave', () => { isMenuHovered = false; });
+      menuTrack.addEventListener('touchstart', () => { isMenuHovered = true; });
+      menuTrack.addEventListener('touchend', () => { isMenuHovered = false; });
+    }
+
+    function scrollMenu(direction) {
+      if (!menuTrack) return;
+      const step = 280;
+      if (direction === 'left') {
+        menuTrack.scrollLeft -= step;
+      } else {
+        menuTrack.scrollLeft += step;
+      }
+    }
+
+    /* ========================================================
+       9. PLAN 3D DE SALLE (50 TABLES RONDES x 6 CHAISES = 300 PLACES)
+       ======================================================== */
+    let selectedTableNum = null;
+    let selectedSeatNum = null;
+
+    // Simulation de sièges déjà réservés de façon réaliste (comme dans les réservations d'avion)
+    const alreadyTakenSeats = new Set([
+      '1-1', '1-2', '1-3', '1-4', // Table d'honneur famille
+      '2-1', '2-2', '2-5',
+      '3-2', '3-3',
+      '5-1', '5-4',
+      '7-3', '7-6',
+      '11-1', '11-2',
+      '12-4',
+      '15-2', '15-5',
+      '18-1', '18-6',
+      '22-3',
+      '25-1', '25-2',
+      '30-4',
+      '35-2', '35-5',
+      '42-1',
+      '48-3', '48-6'
+    ]);
+
+    function initSeatingGrid() {
+      const grid = document.getElementById('seatingGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      // Génération des 50 tables rondes
+      for (let t = 1; t <= 50; t++) {
+        const tableUnit = document.createElement('div');
+        tableUnit.className = 'table-round-unit';
+        tableUnit.dataset.table = t;
+        
+        // Attribution des zones
+        if (t <= 10) tableUnit.dataset.zone = 'vip';
+        else if (t <= 25) tableUnit.dataset.zone = 'famille';
+        else tableUnit.dataset.zone = 'invites';
+
+        // Disque central de la table
+        const centerDisc = document.createElement('div');
+        centerDisc.className = 'table-center-disc';
+        centerDisc.innerHTML = `
+          <span class="table-center-num">T-${t < 10 ? '0' + t : t}</span>
+          <span class="table-center-sub">6 places</span>
+        `;
+        tableUnit.appendChild(centerDisc);
+
+        // 6 Chaises disposées autour
+        for (let s = 1; s <= 6; s++) {
+          const seatKey = `${t}-${s}`;
+          const seatNode = document.createElement('div');
+          seatNode.className = `seat-node seat-pos-${s}`;
+          seatNode.textContent = s;
+          seatNode.dataset.table = t;
+          seatNode.dataset.seat = s;
+
+          if (alreadyTakenSeats.has(seatKey)) {
+            seatNode.classList.add('seat-taken');
+            seatNode.title = `Table ${t} - Siège ${s} (Réservé)`;
+          } else {
+            seatNode.classList.add('seat-avail');
+            seatNode.title = `Table ${t} - Siège ${s} (Disponible - Cliquer pour réserver)`;
+            seatNode.addEventListener('click', (e) => {
+              e.stopPropagation();
+              selectSeat(t, s, seatNode);
+            });
+          }
+
+          tableUnit.appendChild(seatNode);
+        }
+
+        grid.appendChild(tableUnit);
+      }
+    }
+
+    function selectSeat(tableNum, seatNum, element) {
+      // Déselectionner l'ancien
+      document.querySelectorAll('.seat-node.seat-selected').forEach(el => {
+        el.classList.remove('seat-selected');
+      });
+
+      // Sélectionner le nouveau
+      element.classList.add('seat-selected');
+      selectedTableNum = tableNum;
+      selectedSeatNum = seatNum;
+
+      // Afficher le panneau de validation
+      const confirmBox = document.getElementById('seatConfirmBox');
+      const label = document.getElementById('selectedSeatLabel');
+      
+      const zoneName = tableNum <= 10 ? 'Zone Honneur' : (tableNum <= 25 ? 'Zone Famille' : 'Zone Invités');
+      label.innerHTML = `Table N° ${tableNum < 10 ? '0' + tableNum : tableNum} • Siège N° ${seatNum} <span style="font-size:12px; color:var(--gold-primary); font-weight:600;">(${zoneName})</span>`;
+      confirmBox.classList.add('active');
+
+      // Défilement doux vers le formulaire
+      confirmBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function filterZone(zone, btn) {
+      document.querySelectorAll('.seating-section-container .video-thumb-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const tables = document.querySelectorAll('.table-round-unit');
+      tables.forEach(tbl => {
+        if (zone === 'all' || tbl.dataset.zone === zone) {
+          tbl.style.display = 'flex';
+        } else {
+          tbl.style.display = 'none';
+        }
+      });
+    }
+
+    function confirmSeatBookingWhatsApp() {
+      if (!selectedTableNum || !selectedSeatNum) {
+        alert('Veuillez sélectionner un siège disponible sur le plan 3D.');
+        return;
+      }
+
+      const guestName = document.getElementById('guestSeatName').value.trim();
+      if (!guestName) {
+        alert('Veuillez entrer votre Nom & Prénom pour la réservation du siège.');
+        document.getElementById('guestSeatName').focus();
+        return;
+      }
+
+      const zoneName = selectedTableNum <= 10 ? 'Zone Honneur' : (selectedTableNum <= 25 ? 'Zone Famille' : 'Zone Invités');
+      const message = `Bonjour, je souhaite réserver ma place pour les obsèques solennelles de Thierry DAVAKAN à Mougnon :\n\n👤 *Nom / Prénom :* ${guestName}\n🪑 *Table réservée :* Table N° ${selectedTableNum} (${zoneName})\n🎯 *Siège sélectionné :* Siège N° ${selectedSeatNum} (Sur 6 chaises)\n\nMerci de bien vouloir enregistrer mon badge de table !`;
+
+      const url = `https://wa.me/2290148494906?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 50,
+          spread: 70,
+          origin: { y: 0.6 },
+          colors: ['#D4AF37', '#10B981', '#FFFFFF']
+        });
+      }
+    }
+
+    // Initialisation au chargement
+    initSeatingGrid();
   </script>
 </body>
 </html>
