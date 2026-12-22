@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-cinzel), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+
+  --color-ivory: #fbf9f5;
+  --color-ivory-deep: #f3ede2;
+  --color-obsidian: #161922;
+  --color-slate-ink: #434957;
+  --color-gold: #b89347;
+  --color-gold-light: #dfca91;
+  --color-gold-dark: #8c6b29;
+  --color-celestial: #5c82a6;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #fbf9f5;
+  color: #161922;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(107, 142, 178, 0.12), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 50% 45%, rgba(201, 167, 92, 0.08), transparent 70%),
+    linear-gradient(180deg, #fcfaf6 0%, #f7f3eb 50%, #fbf9f5 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle alabaster paper grain */
+.memorial-grain {
+  background-image: radial-gradient(rgba(184, 147, 71, 0.07) 0.75px, transparent 0.75px);
+  background-size: 28px 28px;
+}
+
+/* Gold metallic text shimmer */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #98732d 0%, #c9a75c 45%, #e1c682 65%, #9d7730 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* VIP glass panel */
+.vip-card {
+  background: rgba(255, 253, 249, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(184, 147, 71, 0.24);
+  box-shadow:
+    0 24px 60px -24px rgba(22, 25, 34, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+/* Custom audio range slider */
+input[type="range"].audio-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].audio-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+}
+
+input[type="range"].audio-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #b89347;
+  border: 2px solid #fbf9f5;
+  box-shadow: 0 0 0 3px rgba(184, 147, 71, 0.25);
+  margin-top: -5px;
+  transition: transform 0.18s ease;
+}
+
+input[type="range"].audio-range::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+input[type="range"].audio-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #b89347;
+  border: 2px solid #fbf9f5;
+  box-shadow: 0 0 0 3px rgba(184, 147, 71, 0.25);
+}
+
+/* Custom subtle selection */
+::selection {
+  background-color: rgba(184, 147, 71, 0.22);
+  color: #161922;
+}
