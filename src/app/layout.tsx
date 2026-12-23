@@ -37,6 +37,8 @@ const SHARE_TITLE =
 const SHARE_DESCRIPTION =
   "26 décembre 2021 – 26 décembre 2026. En mémoire de Monsieur Michel Félicien QUENUM, Vigan de la famille QUENUM Kinkounsa de Ouidah. Moment de recueillement familial à Bohicon, quartier Ponsa.";
 
+const OG_IMAGE_URL = "/og-portrait-v2.jpg?v=20261223";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: SHARE_TITLE,
@@ -50,7 +52,8 @@ export const metadata: Metadata = {
     description: SHARE_DESCRIPTION,
     images: [
       {
-        url: "/og-image.jpg",
+        url: OG_IMAGE_URL,
+        secureUrl: `${SITE_URL}${OG_IMAGE_URL}`,
         width: 1200,
         height: 630,
         alt: SHARE_TITLE,
@@ -62,7 +65,10 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SHARE_TITLE,
     description: SHARE_DESCRIPTION,
-    images: ["/og-image.jpg"],
+    images: [OG_IMAGE_URL],
+  },
+  other: {
+    "og:updated_time": "2026-12-23T10:05:00Z",
   },
   icons: {
     icon: "/images/papa-1.jpg",

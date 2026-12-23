@@ -48,18 +48,19 @@ export function MemorialLanding() {
   const [copied, setCopied] = useState(false);
 
   const handleShare = async () => {
+    const shareUrl = `${window.location.origin}/?v=2`;
     const shareData = {
       title:
         "2021-2026 : Cinq ans d’anniversaire de décès de Papa Michel Félicien QUENUM",
       text: "In Memoriam — 5ᵉ anniversaire du rappel à Dieu de Papa Michel Félicien QUENUM (26 décembre 2021 – 26 décembre 2026).",
-      url: window.location.href,
+      url: shareUrl,
     };
 
     try {
       if (navigator.share) {
         await navigator.share(shareData);
       } else {
-        await navigator.clipboard.writeText(window.location.href);
+        await navigator.clipboard.writeText(shareUrl);
         setCopied(true);
         setTimeout(() => setCopied(false), 2600);
       }
