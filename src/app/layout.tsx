@@ -53,7 +53,6 @@ export const metadata: Metadata = {
     images: [
       {
         url: OG_IMAGE_URL,
-        secureUrl: `${SITE_URL}${OG_IMAGE_URL}`,
         width: 1200,
         height: 630,
         alt: SHARE_TITLE,
@@ -68,6 +67,7 @@ export const metadata: Metadata = {
     images: [OG_IMAGE_URL],
   },
   other: {
+    "og:image:secure_url": `${SITE_URL}${OG_IMAGE_URL}`,
     "og:updated_time": "2026-12-23T10:05:00Z",
   },
   icons: {
