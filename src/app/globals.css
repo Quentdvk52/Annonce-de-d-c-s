@@ -17,15 +17,14 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #fbf9f5;
+  background-color: #e8ebef;
   color: #161922;
 }
 
 body {
   background:
-    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(107, 142, 178, 0.12), transparent 60%),
-    radial-gradient(ellipse 65% 45% at 50% 45%, rgba(201, 167, 92, 0.08), transparent 70%),
-    linear-gradient(180deg, #fcfaf6 0%, #f7f3eb 50%, #fbf9f5 100%);
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(180, 190, 204, 0.25), transparent 60%),
+    linear-gradient(180deg, #eceef1 0%, #e4e7ec 50%, #e9ecef 100%);
   min-height: 100vh;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -34,7 +33,7 @@ body {
 
 /* Subtle alabaster paper grain */
 .memorial-grain {
-  background-image: radial-gradient(rgba(184, 147, 71, 0.07) 0.75px, transparent 0.75px);
+  background-image: radial-gradient(rgba(100, 108, 120, 0.08) 0.75px, transparent 0.75px);
   background-size: 28px 28px;
 }
 
@@ -48,13 +47,13 @@ body {
 
 /* VIP glass panel */
 .vip-card {
-  background: rgba(255, 253, 249, 0.78);
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(184, 147, 71, 0.24);
+  border: 1px solid rgba(184, 147, 71, 0.28);
   box-shadow:
-    0 24px 60px -24px rgba(22, 25, 34, 0.12),
-    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+    0 24px 60px -24px rgba(22, 25, 34, 0.14),
+    0 1px 0 rgba(255, 255, 255, 0.95) inset;
 }
 
 /* Custom audio range slider */
