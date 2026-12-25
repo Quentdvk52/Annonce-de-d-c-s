@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Check, MapPin, Share2 } from "lucide-react";
+import { Check, Clock, MapPin, Share2 } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { AudioPlayer } from "./AudioPlayer";
@@ -10,6 +10,7 @@ import {
   MemorialPortraitFrame,
   WhiteLilyCrest,
 } from "./FloralOrnaments";
+import { VideoShowcase } from "./VideoShowcase";
 
 const MemorialScene3D = dynamic(
   () => import("./MemorialScene3D").then((m) => m.MemorialScene3D),
@@ -48,7 +49,7 @@ export function MemorialLanding() {
   const [copied, setCopied] = useState(false);
 
   const handleShare = async () => {
-    const shareUrl = `${window.location.origin}/?v=2`;
+    const shareUrl = `${window.location.origin}/?v=3`;
     const shareData = {
       title:
         "2021-2026 : Cinq ans d’anniversaire de décès de Papa Michel Félicien QUENUM",
@@ -100,7 +101,7 @@ export function MemorialLanding() {
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col items-center text-center"
           >
-            <p className="font-display text-[11px] font-medium tracking-[0.34em] text-gold-dark uppercase sm:text-xs">
+            <p className="font-display text-[11px] font-medium tracking-[0.34em] text-gold-light uppercase sm:text-xs">
               In Memoriam &nbsp;•&nbsp; 5ᵉ Anniversaire
             </p>
             <WhiteLilyCrest className="mt-2.5 h-10 w-44 sm:h-11 sm:w-52" />
@@ -121,7 +122,7 @@ export function MemorialLanding() {
             />
           </motion.section>
 
-          {/* SECTION 1 — Dates & Éloge principal */}
+          {/* SECTION 1 — Dates & Éloge principal (Texte corrigé validé) */}
           <motion.section
             initial="hidden"
             animate="visible"
@@ -129,16 +130,16 @@ export function MemorialLanding() {
             transition={{ delay: 0.3 }}
             className="mt-8 text-center sm:mt-10"
           >
-            <div className="inline-flex items-center gap-3 rounded-full border border-gold/30 bg-ivory/80 px-5 py-1.5 shadow-xs">
-              <span className="h-1.5 w-1.5 rounded-full bg-gold" />
-              <p className="font-display text-xs font-semibold tracking-[0.18em] text-gold-dark sm:text-sm">
+            <div className="inline-flex items-center gap-3 rounded-full border border-gold/45 bg-gold/10 px-5 py-1.5 shadow-xs">
+              <span className="h-1.5 w-1.5 rounded-full bg-gold-light" />
+              <p className="font-display text-xs font-semibold tracking-[0.18em] text-gold-light sm:text-sm">
                 26 décembre 2021 – 26 décembre 2026
               </p>
-              <span className="h-1.5 w-1.5 rounded-full bg-gold" />
+              <span className="h-1.5 w-1.5 rounded-full bg-gold-light" />
             </div>
 
-            <div className="mx-auto mt-6 max-w-xl space-y-3 font-serif text-xl leading-relaxed text-obsidian sm:text-2xl sm:leading-relaxed">
-              <p className="text-slate-ink">
+            <div className="mx-auto mt-6 max-w-xl space-y-3 font-serif text-xl leading-relaxed text-white sm:text-2xl sm:leading-relaxed">
+              <p className="text-white/90">
                 Il y a cinq ans que nous quittait, dans une profonde douleur,
               </p>
 
@@ -146,18 +147,14 @@ export function MemorialLanding() {
                 Monsieur Michel Félicien QUENUM
               </h1>
 
-              <p className="font-serif text-lg font-medium italic text-obsidian/90 sm:text-xl">
-                Vigan de la famille QUENUM Kinkounsa de Ouidah,
-              </p>
-
-              <p className="text-lg text-slate-ink sm:text-xl">
-                dans sa 75ᵉ année, des suites d’une courte maladie.
+              <p className="font-serif text-lg font-medium italic text-gold-light/95 sm:text-xl">
+                Vigan de la famille AVIMAGBO GBENOU QUENUM de Kinkounsa Ouidah.
               </p>
             </div>
           </motion.section>
 
-          {/* MODERN AUTOPLAY AUDIO PLAYER */}
-          <section className="mt-9 sm:mt-11" aria-label="Hommage musical">
+          {/* MODERN AUTOPLAY AUDIO PLAYER (Musique -> 2 min -> Annonce -> Musique) */}
+          <section className="mt-9 sm:mt-11" aria-label="Hommage musical et annonce vocale">
             <AudioPlayer />
           </section>
 
@@ -174,14 +171,14 @@ export function MemorialLanding() {
             variants={fadeUp}
             className="mx-auto max-w-xl text-center"
           >
-            <p className="font-serif text-lg italic leading-relaxed text-gold-dark sm:text-xl">
+            <p className="font-serif text-lg italic leading-relaxed text-gold-light sm:text-xl">
               En ce jour anniversaire de son départ pour le Royaume céleste,
             </p>
 
-            <div className="mt-6 space-y-4 font-serif text-[19px] leading-relaxed text-obsidian/95 sm:text-[21px] sm:leading-[1.75]">
+            <div className="mt-6 space-y-4 font-serif text-[19px] leading-relaxed text-white/92 sm:text-[21px] sm:leading-[1.75]">
               <p>
                 la collectivité{" "}
-                <span className="font-semibold text-obsidian">
+                <span className="font-semibold text-gold-light">
                   Azamandohouenou Quenum
                 </span>{" "}
                 de Ouidah et de Bohicon,
@@ -189,7 +186,7 @@ export function MemorialLanding() {
 
               <p>
                 son épouse, la veuve{" "}
-                <span className="font-semibold text-obsidian">
+                <span className="font-semibold text-gold-light">
                   Marie-Claire QUENUM
                 </span>{" "}
                 née HOUNKPATIN,
@@ -197,7 +194,7 @@ export function MemorialLanding() {
 
               <p>
                 ses frères et sœurs :{" "}
-                <span className="font-semibold text-obsidian">
+                <span className="font-semibold text-gold-light">
                   Jeanne, Béatrice, Louis, Claude et Vincent QUENUM
                 </span>
                 ,
@@ -205,7 +202,7 @@ export function MemorialLanding() {
 
               <p>
                 ses enfants :{" "}
-                <span className="font-semibold text-obsidian">
+                <span className="font-semibold text-gold-light">
                   Thierry, Abraham, Franck, Mireille et David QUENUM
                 </span>
                 ,
@@ -213,7 +210,7 @@ export function MemorialLanding() {
 
               <p>ses petits-enfants et arrière-petits-enfants,</p>
 
-              <p className="italic text-slate-ink">
+              <p className="italic text-white/80">
                 ainsi que les familles parentes, amies et alliées,
               </p>
             </div>
@@ -235,26 +232,36 @@ export function MemorialLanding() {
             />
           </motion.section>
 
-          {/* SECTION 3 — Invitation au recueillement, gratitude & prière */}
+          {/* SECTION 3 — Messe d'actions de grâce, gratitude & prière (Texte corrigé validé) */}
           <motion.section
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
             variants={fadeUp}
-            className="mx-auto max-w-xl space-y-6 text-center font-serif text-[19px] leading-relaxed text-obsidian/95 sm:text-[21px] sm:leading-[1.75]"
+            className="mx-auto max-w-xl space-y-6 text-center font-serif text-[19px] leading-relaxed text-white/92 sm:text-[21px] sm:leading-[1.75]"
           >
-            <p>
-              Vous invitent à vous souvenir de lui dans vos prières et vous
-              informent qu’ils observeront un moment de recueillement familial
-              en son honneur, en sa demeure sise à{" "}
-              <span className="inline-flex items-baseline gap-1 font-semibold text-obsidian">
-                <MapPin className="inline h-4 w-4 shrink-0 translate-y-0.5 text-gold" />
-                Bohicon, quartier Ponsa
-              </span>
-              .
-            </p>
+            <div className="rounded-2xl border border-gold/30 bg-gold/[0.06] px-5 py-6 sm:px-7">
+              <p>
+                Vous invitent à vous souvenir de lui dans vos prières et vous
+                convient à la{" "}
+                <span className="font-semibold text-gold-light">
+                  Messe d’actions de grâce
+                </span>{" "}
+                à{" "}
+                <span className="inline-flex items-baseline gap-1 font-semibold text-white">
+                  <MapPin className="inline h-4 w-4 shrink-0 translate-y-0.5 text-gold-light" />
+                  Calavi chez les Franciscains
+                </span>
+                , rue en face de l’Université d’Abomey-Calavi{" "}
+                <span className="inline-flex items-baseline gap-1 font-semibold text-gold-light">
+                  <Clock className="inline h-4 w-4 shrink-0 translate-y-0.5 text-gold-light" />
+                  à partir de 7 heures
+                </span>
+                .
+              </p>
+            </div>
 
-            <p className="text-slate-ink">
+            <p className="text-white/85">
               Ils saisissent cette occasion pour vous exprimer leur profonde
               gratitude à vous tous qui les avez soutenus par vos prières, votre
               présence et vos marques de compassion de toute sorte, lors de sa
@@ -262,15 +269,15 @@ export function MemorialLanding() {
             </p>
 
             <div className="py-2">
-              <div className="mx-auto mb-5 h-px w-24 bg-gradient-to-r from-transparent via-gold/65 to-transparent" />
-              <p className="italic text-obsidian">
+              <div className="mx-auto mb-5 h-px w-24 bg-gradient-to-r from-transparent via-gold/75 to-transparent" />
+              <p className="italic text-white">
                 Puisse le Tout-Puissant ne jamais cesser de vous protéger et de
                 vous bénir.
               </p>
-              <p className="mt-4 font-display text-sm font-semibold tracking-[0.12em] text-gold-dark uppercase sm:text-base">
+              <p className="mt-4 font-display text-sm font-semibold tracking-[0.12em] text-gold-light uppercase sm:text-base">
                 Vous qui l’avez connu et aimé, priez pour le repos de son âme.
               </p>
-              <div className="mx-auto mt-5 h-px w-24 bg-gradient-to-r from-transparent via-gold/65 to-transparent" />
+              <div className="mx-auto mt-5 h-px w-24 bg-gradient-to-r from-transparent via-gold/75 to-transparent" />
             </div>
           </motion.section>
 
@@ -282,7 +289,7 @@ export function MemorialLanding() {
             variants={fadeUp}
             className="mt-10 flex flex-col items-center text-center sm:mt-12"
           >
-            <p className="font-serif text-lg font-medium text-obsidian sm:text-xl">
+            <p className="font-serif text-lg font-medium text-gold-light sm:text-xl">
               Vos messages de prières et soutien ici
             </p>
 
@@ -292,9 +299,9 @@ export function MemorialLanding() {
               rel="noopener noreferrer"
               whileHover={{ y: -2, scale: 1.015 }}
               whileTap={{ scale: 0.98 }}
-              className="group relative mt-4 inline-flex items-center gap-3 overflow-hidden rounded-full border border-gold/55 bg-gradient-to-r from-obsidian via-[#1f2636] to-obsidian px-7 py-3.5 text-ivory shadow-[0_18px_38px_-14px_rgba(22,25,34,0.45)] transition-all hover:border-gold hover:shadow-[0_22px_44px_-12px_rgba(184,147,71,0.38)] sm:px-8 sm:py-4"
+              className="group relative mt-4 inline-flex items-center gap-3 overflow-hidden rounded-full border border-gold/70 bg-gradient-to-r from-gold-dark/30 via-gold/25 to-gold-dark/30 px-7 py-3.5 text-white shadow-[0_18px_38px_-14px_rgba(212,175,106,0.35)] transition-all hover:border-gold-light hover:bg-gold/30 hover:shadow-[0_22px_44px_-12px_rgba(212,175,106,0.5)] sm:px-8 sm:py-4"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#25D366]/18 text-[#46e37f] transition-transform duration-300 group-hover:scale-110">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#25D366]/20 text-[#46e37f] transition-transform duration-300 group-hover:scale-110">
                 <WhatsAppIcon className="h-4.5 w-4.5" />
               </span>
               <span className="flex flex-col items-start text-left">
@@ -311,29 +318,32 @@ export function MemorialLanding() {
             <button
               type="button"
               onClick={handleShare}
-              className="mt-5 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-ivory/75 px-4 py-2 font-sans text-xs font-medium tracking-wide text-slate-ink transition-colors hover:border-gold/60 hover:text-obsidian"
+              className="mt-5 inline-flex items-center gap-2 rounded-full border border-gold/35 bg-white/5 px-4 py-2 font-sans text-xs font-medium tracking-wide text-white/85 transition-colors hover:border-gold-light hover:bg-white/10 hover:text-white"
             >
               {copied ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-gold-dark" />
+                  <Check className="h-3.5 w-3.5 text-gold-light" />
                   <span>Lien copié pour le partage</span>
                 </>
               ) : (
                 <>
-                  <Share2 className="h-3.5 w-3.5 text-gold-dark" />
+                  <Share2 className="h-3.5 w-3.5 text-gold-light" />
                   <span>Partager ce faire-part</span>
                 </>
               )}
             </button>
           </motion.section>
 
+          {/* SECTION 5 — Vidéos Commémoratives (9:16 mobile / 16:9 ordinateur + téléchargement) */}
+          <VideoShowcase />
+
           {/* Ceremonial Footer */}
-          <footer className="mt-12 border-t border-gold/20 pt-6 text-center">
-            <p className="font-display text-[11px] tracking-[0.22em] text-slate-ink/75 uppercase">
+          <footer className="mt-12 border-t border-gold/25 pt-6 text-center">
+            <p className="font-display text-[11px] tracking-[0.22em] text-gold-light/85 uppercase">
               En mémoire de Papa Michel Félicien QUENUM &nbsp;•&nbsp; 2021 – 2026
             </p>
-            <p className="mt-1 font-serif text-sm italic text-slate-ink/70">
-              Ouidah &amp; Bohicon — Bénin
+            <p className="mt-1 font-serif text-sm italic text-white/70">
+              Ouidah, Bohicon &amp; Abomey-Calavi — Bénin
             </p>
           </footer>
         </div>

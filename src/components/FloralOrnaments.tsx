@@ -233,8 +233,8 @@ export function MemorialPortraitFrame({
       />
 
       {/* Outer ceremonial double-filigree frame */}
-      <div className="relative rounded-[22px] border border-gold/35 bg-white/85 p-2.5 shadow-[0_24px_55px_-22px_rgba(22,25,34,0.22)] backdrop-blur-md sm:p-3">
-        <div className="relative overflow-hidden rounded-[15px] border border-gold/45 bg-ivory-deep">
+      <div className="relative rounded-[22px] border border-gold/45 bg-obsidian/90 p-2.5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)] backdrop-blur-md sm:p-3">
+        <div className="relative overflow-hidden rounded-[15px] border border-gold/55 bg-ivory-deep">
           <div className="relative aspect-[3/4] w-full">
             <Image
               src={src}
@@ -249,31 +249,31 @@ export function MemorialPortraitFrame({
           {/* Subtle golden inner vignette */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-[15px] ring-1 ring-inset ring-white/40"
+            className="pointer-events-none absolute inset-0 rounded-[15px] ring-1 ring-inset ring-gold-light/25"
           />
         </div>
 
         {/* Delicate corner accents */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-1.5 left-1.5 h-3.5 w-3.5 rounded-tl-[16px] border-t-2 border-l-2 border-gold/70"
+          className="pointer-events-none absolute top-1.5 left-1.5 h-3.5 w-3.5 rounded-tl-[16px] border-t-2 border-l-2 border-gold-light/85"
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-1.5 right-1.5 h-3.5 w-3.5 rounded-tr-[16px] border-t-2 border-r-2 border-gold/70"
+          className="pointer-events-none absolute top-1.5 right-1.5 h-3.5 w-3.5 rounded-tr-[16px] border-t-2 border-r-2 border-gold-light/85"
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-1.5 left-1.5 h-3.5 w-3.5 rounded-bl-[16px] border-b-2 border-l-2 border-gold/70"
+          className="pointer-events-none absolute bottom-1.5 left-1.5 h-3.5 w-3.5 rounded-bl-[16px] border-b-2 border-l-2 border-gold-light/85"
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute right-1.5 bottom-1.5 h-3.5 w-3.5 rounded-br-[16px] border-r-2 border-b-2 border-gold/70"
+          className="pointer-events-none absolute right-1.5 bottom-1.5 h-3.5 w-3.5 rounded-br-[16px] border-r-2 border-b-2 border-gold-light/85"
         />
       </div>
 
       {caption && (
-        <p className="mt-3 text-center font-serif text-sm italic tracking-wide text-slate-ink/80">
+        <p className="mt-3 text-center font-serif text-sm italic tracking-wide text-gold-light/90">
           {caption}
         </p>
       )}

@@ -34,7 +34,9 @@ next-env.d.ts
 # Source documents, credentials & raw media in workspace root
 *.docx
 ~$*
+CORRECTIONS/
 Meiitod - Adieu.mp4
 PAPA 1.jpeg
 PAPA 2.jpeg
 scripts/
+remotion-video/

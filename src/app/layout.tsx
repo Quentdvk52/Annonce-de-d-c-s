@@ -35,7 +35,7 @@ const SITE_URL =
 const SHARE_TITLE =
   "2021-2026 : Cinq ans d’anniversaire de décès de Papa Michel Félicien QUENUM";
 const SHARE_DESCRIPTION =
-  "26 décembre 2021 – 26 décembre 2026. En mémoire de Monsieur Michel Félicien QUENUM, Vigan de la famille QUENUM Kinkounsa de Ouidah. Moment de recueillement familial à Bohicon, quartier Ponsa.";
+  "26 décembre 2021 – 26 décembre 2026. En mémoire de Monsieur Michel Félicien QUENUM, Vigan de la famille AVIMAGBO GBENOU QUENUM de Kinkounsa Ouidah. Messe d’actions de grâce à Calavi chez les Franciscains à partir de 7 heures.";
 
 const OG_IMAGE_URL = "/og-portrait-v2.jpg?v=20261223";
 
@@ -77,7 +77,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#e8ebef",
+  themeColor: "#06070a",
   width: "device-width",
   initialScale: 1,
 };
@@ -92,7 +92,7 @@ export default function RootLayout({
       lang="fr"
       className={`${cormorant.variable} ${cinzel.variable} ${jakarta.variable}`}
     >
-      <body className="font-sans text-obsidian antialiased selection:bg-gold/20">
+      <body className="font-sans text-ivory antialiased selection:bg-gold/30">
         {children}
       </body>
     </html>

@@ -1,8 +1,10 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Music2, Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { Mic, Music2, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+
+const ANNOUNCEMENT_DELAY_SECONDS = 120; // 2 minutes after playback starts
 
 function formatTime(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
@@ -11,9 +13,16 @@ function formatTime(seconds: number): string {
   return `${mins}:${secs.toString().padStart(2, "0")}`;
 }
 
+type ActiveTrack = "music" | "announcement";
+
 export function AudioPlayer() {
-  const audioRef = useRef<HTMLAudioElement>(null);
+  const musicRef = useRef<HTMLAudioElement>(null);
+  const announcementRef = useRef<HTMLAudioElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  const [activeTrack, setActiveTrack] = useState<ActiveTrack>("music");
+  const [hasAnnouncementFile, setHasAnnouncementFile] = useState(false);
+  const [announcementPlayed, setAnnouncementPlayed] = useState(false);
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
@@ -22,11 +31,78 @@ export function AudioPlayer() {
   const [needsGesture, setNeedsGesture] = useState(false);
   const [showFloatingControl, setShowFloatingControl] = useState(false);
 
-  const attemptAutoplay = useCallback(async () => {
-    const audio = audioRef.current;
-    if (!audio) return;
+  // Detect if studio voice announcement audio is deployed
+  useEffect(() => {
+    let active = true;
+    fetch("/audio/annonce.mp3", { method: "HEAD" })
+      .then((res) => {
+        if (active && res.ok) setHasAnnouncementFile(true);
+      })
+      .catch(() => {
+        // Announcement audio not yet generated
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const getActiveAudio = useCallback(() => {
+    return activeTrack === "announcement"
+      ? announcementRef.current
+      : musicRef.current;
+  }, [activeTrack]);
+
+  const startAnnouncement = useCallback(async () => {
+    const music = musicRef.current;
+    const annonce = announcementRef.current;
+    if (!annonce || !hasAnnouncementFile) return;
+
+    if (music && !music.paused) {
+      music.pause();
+    }
+    annonce.currentTime = 0;
+    annonce.muted = isMuted;
+    setActiveTrack("announcement");
+    setAnnouncementPlayed(true);
+    setCurrentTime(0);
+    if (Number.isFinite(annonce.duration) && annonce.duration > 0) {
+      setDuration(annonce.duration);
+    }
+
     try {
-      await audio.play();
+      await annonce.play();
+      setIsPlaying(true);
+      setNeedsGesture(false);
+    } catch {
+      setIsPlaying(false);
+      setNeedsGesture(true);
+    }
+  }, [hasAnnouncementFile, isMuted]);
+
+  const resumeMusicAfterAnnouncement = useCallback(async () => {
+    const music = musicRef.current;
+    setActiveTrack("music");
+    if (!music) return;
+
+    music.muted = isMuted;
+    setCurrentTime(music.currentTime);
+    if (Number.isFinite(music.duration) && music.duration > 0) {
+      setDuration(music.duration);
+    }
+
+    try {
+      await music.play();
+      setIsPlaying(true);
+    } catch {
+      setIsPlaying(false);
+    }
+  }, [isMuted]);
+
+  const attemptAutoplay = useCallback(async () => {
+    const music = musicRef.current;
+    if (!music) return;
+    try {
+      await music.play();
       setIsPlaying(true);
       setNeedsGesture(false);
     } catch {
@@ -44,7 +120,7 @@ export function AudioPlayer() {
     if (!needsGesture) return;
 
     const unlockAudio = () => {
-      const audio = audioRef.current;
+      const audio = getActiveAudio();
       if (!audio) return;
       audio
         .play()
@@ -53,7 +129,7 @@ export function AudioPlayer() {
           setNeedsGesture(false);
         })
         .catch(() => {
-          // Keep button available
+          // Keep play button available
         });
     };
 
@@ -66,7 +142,7 @@ export function AudioPlayer() {
       window.removeEventListener("touchstart", unlockAudio);
       window.removeEventListener("keydown", unlockAudio);
     };
-  }, [needsGesture]);
+  }, [needsGesture, getActiveAudio]);
 
   // Show discreet floating mini-control when the main player scrolls out of view
   useEffect(() => {
@@ -85,7 +161,7 @@ export function AudioPlayer() {
   }, []);
 
   const togglePlay = async () => {
-    const audio = audioRef.current;
+    const audio = getActiveAudio();
     if (!audio) return;
 
     if (audio.paused) {
@@ -103,18 +179,40 @@ export function AudioPlayer() {
   };
 
   const toggleMute = () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    audio.muted = !audio.muted;
-    setIsMuted(audio.muted);
+    const nextMuted = !isMuted;
+    if (musicRef.current) musicRef.current.muted = nextMuted;
+    if (announcementRef.current) announcementRef.current.muted = nextMuted;
+    setIsMuted(nextMuted);
   };
 
   const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const audio = audioRef.current;
+    const audio = getActiveAudio();
     if (!audio) return;
     const nextTime = Number(e.target.value);
     audio.currentTime = nextTime;
     setCurrentTime(nextTime);
+  };
+
+  const handleMusicTimeUpdate = (e: React.SyntheticEvent<HTMLAudioElement>) => {
+    const time = e.currentTarget.currentTime;
+    if (activeTrack === "music") {
+      setCurrentTime(time);
+      // After 2 minutes (120s), automatically trigger the voice-over announcement once
+      if (
+        hasAnnouncementFile &&
+        !announcementPlayed &&
+        time >= ANNOUNCEMENT_DELAY_SECONDS
+      ) {
+        void startAnnouncement();
+      }
+    }
+  };
+
+  const handleSwitchToMusic = async () => {
+    if (announcementRef.current && !announcementRef.current.paused) {
+      announcementRef.current.pause();
+    }
+    await resumeMusicAfterAnnouncement();
   };
 
   const progressPercent = duration > 0 ? (currentTime / duration) * 100 : 0;
@@ -129,23 +227,59 @@ export function AudioPlayer() {
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         className="mx-auto w-full max-w-xl"
       >
+        {/* Background Music Track */}
         <audio
-          ref={audioRef}
+          ref={musicRef}
           src="/audio/adieu.mp3"
           preload="auto"
           loop
           playsInline
-          onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
-          onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
-          onPlay={() => setIsPlaying(true)}
-          onPause={() => setIsPlaying(false)}
+          onLoadedMetadata={(e) => {
+            if (activeTrack === "music") setDuration(e.currentTarget.duration);
+          }}
+          onTimeUpdate={handleMusicTimeUpdate}
+          onPlay={() => {
+            if (activeTrack === "music") setIsPlaying(true);
+          }}
+          onPause={() => {
+            if (activeTrack === "music") setIsPlaying(false);
+          }}
         />
+
+        {/* Studio Voice Announcement Track (starts automatically at 2:00, then resumes music) */}
+        {hasAnnouncementFile && (
+          <audio
+            ref={announcementRef}
+            src="/audio/annonce.mp3"
+            preload="auto"
+            playsInline
+            onLoadedMetadata={(e) => {
+              if (activeTrack === "announcement") {
+                setDuration(e.currentTarget.duration);
+              }
+            }}
+            onTimeUpdate={(e) => {
+              if (activeTrack === "announcement") {
+                setCurrentTime(e.currentTarget.currentTime);
+              }
+            }}
+            onEnded={() => {
+              void resumeMusicAfterAnnouncement();
+            }}
+            onPlay={() => {
+              if (activeTrack === "announcement") setIsPlaying(true);
+            }}
+            onPause={() => {
+              if (activeTrack === "announcement") setIsPlaying(false);
+            }}
+          />
+        )}
 
         <div className="vip-card relative overflow-hidden rounded-2xl px-4 py-4 sm:px-6 sm:py-5">
           {/* Subtle top gold shimmer hairline */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent"
+            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/75 to-transparent"
           />
 
           <div className="flex items-center gap-3.5 sm:gap-4">
@@ -155,13 +289,17 @@ export function AudioPlayer() {
               onClick={togglePlay}
               whileTap={{ scale: 0.93 }}
               whileHover={{ scale: 1.04 }}
-              aria-label={isPlaying ? "Mettre en pause l'hommage musical" : "Écouter l'hommage musical"}
-              className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-obsidian via-[#232838] to-obsidian text-gold-light shadow-[0_10px_24px_-8px_rgba(22,25,34,0.5)] ring-1 ring-gold/45 transition-colors hover:text-white sm:h-13 sm:w-13"
+              aria-label={
+                isPlaying
+                  ? "Mettre en pause l'hommage audio"
+                  : "Écouter l'hommage audio"
+              }
+              className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-gold-light via-gold to-gold-dark text-obsidian shadow-[0_10px_28px_-8px_rgba(212,175,106,0.55)] ring-1 ring-gold-light/60 transition-transform sm:h-13 sm:w-13"
             >
               {needsGesture && !isPlaying && (
                 <span
                   aria-hidden="true"
-                  className="absolute inset-0 animate-ping rounded-full bg-gold/30"
+                  className="absolute inset-0 animate-ping rounded-full bg-gold/40"
                 />
               )}
               {isPlaying ? (
@@ -175,9 +313,15 @@ export function AudioPlayer() {
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex min-w-0 items-center gap-2">
-                  <Music2 className="h-3.5 w-3.5 shrink-0 text-gold" />
-                  <p className="truncate font-serif text-base font-semibold tracking-wide text-obsidian sm:text-lg">
-                    Meiitod — Adieu
+                  {activeTrack === "announcement" ? (
+                    <Mic className="h-3.5 w-3.5 shrink-0 text-gold-light" />
+                  ) : (
+                    <Music2 className="h-3.5 w-3.5 shrink-0 text-gold-light" />
+                  )}
+                  <p className="truncate font-serif text-base font-semibold tracking-wide text-white sm:text-lg">
+                    {activeTrack === "announcement"
+                      ? "Annonce Vocale — Hommage Officiel"
+                      : "Meiitod — Adieu"}
                   </p>
                 </div>
 
@@ -186,7 +330,7 @@ export function AudioPlayer() {
                   {[0.55, 1, 0.72, 0.9].map((heightRatio, idx) => (
                     <motion.span
                       key={idx}
-                      className="w-[2.5px] rounded-full bg-gold"
+                      className="w-[2.5px] rounded-full bg-gold-light"
                       animate={
                         isPlaying
                           ? {
@@ -214,7 +358,7 @@ export function AudioPlayer() {
 
               {/* Seek slider */}
               <div className="mt-2.5 flex items-center gap-2.5">
-                <span className="w-8 font-sans text-[11px] tabular-nums text-slate-ink/75">
+                <span className="w-8 font-sans text-[11px] tabular-nums text-white/75">
                   {formatTime(currentTime)}
                 </span>
                 <div className="relative flex flex-1 items-center">
@@ -228,13 +372,13 @@ export function AudioPlayer() {
                     aria-label="Progression de la lecture audio"
                     className="audio-range w-full"
                     style={{
-                      background: `linear-gradient(to right, #b89347 0%, #b89347 ${progressPercent}%, rgba(184, 147, 71, 0.22) ${progressPercent}%, rgba(184, 147, 71, 0.22) 100%)`,
+                      background: `linear-gradient(to right, #e5c67e 0%, #e5c67e ${progressPercent}%, rgba(212, 175, 106, 0.22) ${progressPercent}%, rgba(212, 175, 106, 0.22) 100%)`,
                       height: "4px",
                       borderRadius: "9999px",
                     }}
                   />
                 </div>
-                <span className="w-8 text-right font-sans text-[11px] tabular-nums text-slate-ink/75">
+                <span className="w-8 text-right font-sans text-[11px] tabular-nums text-white/75">
                   {formatTime(duration)}
                 </span>
               </div>
@@ -245,14 +389,42 @@ export function AudioPlayer() {
               type="button"
               onClick={toggleMute}
               aria-label={isMuted ? "Réactiver le son" : "Couper le son"}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold/25 bg-ivory/70 text-slate-ink transition-colors hover:border-gold/55 hover:text-obsidian"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold/35 bg-white/5 text-gold-light transition-colors hover:border-gold hover:bg-white/10 hover:text-white"
             >
               {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
             </button>
           </div>
 
+          {/* Quick Track Switcher once voice-over audio is present */}
+          {hasAnnouncementFile && (
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-2 border-t border-gold/15 pt-3">
+              <button
+                type="button"
+                onClick={handleSwitchToMusic}
+                className={`rounded-full px-3 py-1 font-sans text-[11px] font-medium tracking-wide transition-colors ${
+                  activeTrack === "music"
+                    ? "border border-gold/60 bg-gold/20 text-gold-light"
+                    : "border border-white/15 bg-white/5 text-white/70 hover:text-white"
+                }`}
+              >
+                Musique (Adieu)
+              </button>
+              <button
+                type="button"
+                onClick={() => void startAnnouncement()}
+                className={`rounded-full px-3 py-1 font-sans text-[11px] font-medium tracking-wide transition-colors ${
+                  activeTrack === "announcement"
+                    ? "border border-gold/60 bg-gold/20 text-gold-light"
+                    : "border border-white/15 bg-white/5 text-white/70 hover:text-white"
+                }`}
+              >
+                Écouter l’annonce vocale
+              </button>
+            </div>
+          )}
+
           {needsGesture && !isPlaying && (
-            <p className="mt-2.5 text-center font-sans text-[11px] tracking-wide text-gold-dark">
+            <p className="mt-2.5 text-center font-sans text-[11px] tracking-wide text-gold-light/90">
               Touchez l’écran ou appuyez sur Lecture pour lancer l’hommage musical
             </p>
           )}
@@ -269,10 +441,10 @@ export function AudioPlayer() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.92 }}
             transition={{ duration: 0.3 }}
-            aria-label={isPlaying ? "Mettre en pause la musique" : "Reprendre la musique"}
-            className="fixed right-4 bottom-5 z-40 flex items-center gap-2.5 rounded-full border border-gold/40 bg-obsidian/90 px-3.5 py-2 text-xs font-medium text-ivory shadow-[0_12px_30px_-8px_rgba(22,25,34,0.45)] backdrop-blur-md transition-transform hover:scale-105 sm:right-6 sm:bottom-6"
+            aria-label={isPlaying ? "Mettre en pause l'audio" : "Reprendre l'audio"}
+            className="fixed right-4 bottom-5 z-40 flex items-center gap-2.5 rounded-full border border-gold/55 bg-obsidian/95 px-3.5 py-2 text-xs font-medium text-white shadow-[0_12px_30px_-8px_rgba(0,0,0,0.85)] backdrop-blur-md transition-transform hover:scale-105 sm:right-6 sm:bottom-6"
           >
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gold/20 text-gold-light">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gold/25 text-gold-light">
               {isPlaying ? (
                 <Pause className="h-3.5 w-3.5 fill-current" />
               ) : (
@@ -280,7 +452,13 @@ export function AudioPlayer() {
               )}
             </span>
             <span className="hidden font-serif text-sm tracking-wide sm:inline">
-              {isPlaying ? "Adieu • En lecture" : "Hommage musical"}
+              {activeTrack === "announcement"
+                ? isPlaying
+                  ? "Annonce • En lecture"
+                  : "Annonce vocale"
+                : isPlaying
+                  ? "Adieu • En lecture"
+                  : "Hommage musical"}
             </span>
           </motion.button>
         )}
